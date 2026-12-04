@@ -239,3 +239,11 @@ body {
   color: #fff;
   background-color: transparent;
 }
+
+/* Menu dei generi accanto al titolo della pagina */
+.form-select.genres-select {
+  width: auto;
+  background-color: #000;
+  border-color: #fff;
+  color: #fff;
+}

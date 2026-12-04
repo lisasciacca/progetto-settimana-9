@@ -81,8 +81,9 @@ class MovieGallery extends Component {
     const hasMovies = this.state.movies.length > 0
 
     return (
-      <section className="mb-4">
-        <h2 className="h5 mb-4">
+      <section className={carousel ? 'mb-2' : 'mb-4'}>
+        {/* Nel carosello lo spazio sotto il titolo c'è già */}
+        <h2 className={`h5 ${carousel ? 'mb-0' : 'mb-4'}`}>
           {icon && (
             <span className="me-2" aria-hidden="true">
               {icon}

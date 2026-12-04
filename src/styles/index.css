@@ -258,13 +258,14 @@ main:focus {
   color: #fff;
 }
 
-/* Carosello: spazio ai lati per le frecce, sopra e sotto per l'ingrandimento */
+/* Carosello: spazio ai lati per le frecce, sopra e sotto per locandina ingrandita e ombra,
+   che altrimenti il carosello taglierebbe */
 .movie-carousel .carousel-item {
-  padding: 0.75rem 3rem;
+  padding: 2rem 3rem;
 }
 
 .carousel-space {
-  padding: 0.75rem calc(3rem - 6px);
+  padding: 2rem calc(3rem - 6px);
 }
 
 .movie-carousel .carousel-control-prev,
@@ -275,6 +276,11 @@ main:focus {
 /* Modalità bambini: blu notte, viola e giallo */
 body.kids-mode {
   background-color: #1e1b5e;
+}
+
+/* Contenuto più stretto e centrato: le locandine del carosello restano contenute */
+.kids-mode main {
+  max-width: 78rem;
 }
 
 .kids-mode .site-navbar,

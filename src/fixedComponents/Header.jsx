@@ -8,6 +8,9 @@ import SearchForm from '../components/SearchForm.jsx'
 // Elenco delle pagine: da qui vengono generate le voci della navbar
 const PAGES = ['Home', 'TV Shows', 'Movies', 'Recently Added', 'My List']
 
+// Clic sulle voci disabilitato: mettere true per riattivare il cambio pagina
+const PAGE_LINKS_ENABLED = false
+
 // Intestazione fissa del sito: logo, voci di pagina, ricerca e bottoni.
 // Prop:
 // - currentPage: nome della pagina mostrata, usato per evidenziare la voce attiva
@@ -17,7 +20,7 @@ const PAGES = ['Home', 'TV Shows', 'Movies', 'Recently Added', 'My List']
 class Header extends Component {
   handlePageClick = (e, page) => {
     e.preventDefault() // il link non deve cambiare indirizzo
-    this.props.onChangePage(page)
+    if (PAGE_LINKS_ENABLED) this.props.onChangePage(page)
   }
 
   render() {

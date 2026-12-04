@@ -5,8 +5,13 @@ import Navbar from 'react-bootstrap/Navbar'
 import ActionButton from '../components/ActionButton.jsx'
 import SearchForm from '../components/SearchForm.jsx'
 
+// Elenco delle pagine: da qui vengono generate le voci della navbar
 const PAGES = ['Home', 'TV Shows', 'Movies', 'Recently Added', 'My List']
 
+// Intestazione fissa del sito: logo, voci di pagina, ricerca e bottoni.
+// Prop:
+// - currentPage: nome della pagina mostrata, usato per evidenziare la voce attiva
+// - onChangePage: funzione di App da chiamare quando si sceglie un'altra pagina
 class Header extends Component {
   handlePageClick = (e, page) => {
     e.preventDefault() // il link non deve cambiare indirizzo
@@ -24,6 +29,7 @@ class Header extends Component {
             <Navbar.Toggle aria-controls="main-navbar" />
             <Navbar.Collapse id="main-navbar">
               <Nav className="me-auto">
+                {/* aria-current indica agli screen reader qual è la pagina attiva */}
                 {PAGES.map((page) => (
                   <Nav.Link
                     key={page}
@@ -38,6 +44,7 @@ class Header extends Component {
               </Nav>
               <SearchForm />
               <div className="d-flex align-items-center">
+                {/* Per ora KIDS, notifiche e account sono finti: hanno solo l'hover */}
                 <ActionButton text="KIDS" />
                 <ActionButton icon="bi-bell-fill" label="Notifiche" />
                 <ActionButton icon="bi-person-fill" label="Account" />

@@ -1,12 +1,16 @@
 import { Component } from 'react'
 import Container from 'react-bootstrap/Container'
+import Header from './fixedComponents/Header.jsx'
 
 class App extends Component {
   render() {
     return (
-      <Container fluid className="p-4">
-        <h1>Netflix</h1>
-      </Container>
+      <>
+        <Header />
+        <Container as="main" fluid className="p-4">
+          <h1>TV Shows</h1>
+        </Container>
+      </>
     )
   }
 }

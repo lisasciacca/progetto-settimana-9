@@ -6,7 +6,7 @@ Questa repository contiene il codice sorgente di un **clone di Netflix** realizz
 
 ---
 
-> 🟡 **Stato del progetto:** funzionalità richieste realizzate, in fase di rifinitura. Questo file viene aggiornato a mano a mano che il progetto viene realizzato.
+> 🟢 **Stato del progetto:** completato, versione **1.0.0**. Funzionalità richieste realizzate, con alcune aggiunte descritte in [Extra e dettagli](#-extra-e-dettagli).
 
 ## 📑 Indice
 
@@ -228,6 +228,18 @@ L'immagine indicata da OMDb non è più disponibile. Il film si può aprire come
 | Versione | Descrizione |
 | :--- | :--- |
 | **ver. 0.1.0** | Boilerplate |
+| **ver. 0.2.0** | **Header:** navbar, campo di ricerca, bottoni e cambio pagina |
+| **ver. 0.3.0** | **Gallerie:** righe di film da OMDb ordinate per anno, loader, errori e animazione delle card |
+| **ver. 0.4.0** | **Ricerca e modale:** ricerche recenti, lettura, invio ed eliminazione delle recensioni, riquadro per le locandine mancanti; voci della navbar disattivate |
+| **ver. 0.5.0** | **Footer:** icone social, colonne di link, "Service Code" e copyright |
+| **ver. 0.6.0** | **Barra della pagina:** menu Genres e icone di vista |
+| └─ **ver. 0.6.1** | Annuncio e focus dopo l'eliminazione di una recensione; documenti allineati |
+| **ver. 0.7.0** | **SEO di base:** descrizione, titolo, favicon e `robots.txt` |
+| └─ **ver. 0.7.1** | **Accessibilità:** contrasti, "Skip to content", annunci di caricamento e campi del modulo |
+| **ver. 0.8.0** | **Modalità bambini:** nuovi colori, saghe dedicate e caroselli senza fine |
+| └─ **ver. 0.8.1** | Dimensioni delle card per bambini ed effetto hover non tagliato |
+| **ver. 0.9.0** | **Tastiera:** frecce tra locandine, righe, carosello e ricerche recenti |
+| **ver. 1.0.0** | **Versione finale:** README con anteprime e documenti aggiornati |
 
 ---
 

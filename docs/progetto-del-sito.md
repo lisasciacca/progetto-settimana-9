@@ -2,7 +2,7 @@
 
 **Architettura, componenti e scelte progettuali**
 
-Stato: funzionalità richieste realizzate, in fase di rifinitura.
+Stato: progetto completato, versione 1.0.0.
 
 Documento collegato: `piano-di-lavoro.md` (roadmap, criteri di accettazione e checklist).
 

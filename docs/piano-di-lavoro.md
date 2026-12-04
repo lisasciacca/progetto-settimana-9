@@ -297,9 +297,9 @@ Il livello della tabella indica la priorità del passo; le etichette distinguono
 ## Fase 8: Rilascio
 
 ### 25. Aggiornamento README
-- [ ] Descrizione, tecnologie, avvio e configurazione aggiornati
-- [ ] Anteprime aggiunte
-- [ ] Changelog allineato ai tag
+- [x] Descrizione, tecnologie, avvio e configurazione aggiornati
+- [x] Anteprime aggiunte
+- [x] Changelog allineato ai tag
 
 
 ---

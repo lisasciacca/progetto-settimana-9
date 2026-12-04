@@ -82,7 +82,7 @@ class MovieGallery extends Component {
           </Alert>
         )}
 
-        <Row xs={2} md={3} lg={6} className="g-2">
+        <Row xs={2} md={3} lg={6} className="gallery-row">
           {/* Durante il caricamento le sagome occupano il posto delle locandine */}
           {this.state.isLoading &&
             Array.from({ length: CARDS_PER_ROW }, (_, index) => (

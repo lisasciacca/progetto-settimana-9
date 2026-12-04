@@ -19,6 +19,12 @@ body {
   opacity: 0.7;
 }
 
+/* Spazio di 12px tra le locandine: le classi g-* di Bootstrap non hanno questa misura */
+.gallery-row {
+  --bs-gutter-x: 12px;
+  --bs-gutter-y: 12px;
+}
+
 /* Locandine */
 .movie-card {
   display: block;
@@ -32,6 +38,35 @@ body {
   width: 100%;
   aspect-ratio: 2 / 3;
   object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+/* La locandina si ingrandisce con il mouse e con il focus da tastiera */
+.movie-card:hover,
+.movie-card:focus-visible {
+  position: relative;
+  z-index: 1; /* resta sopra le locandine vicine */
+}
+
+.movie-card:hover img,
+.movie-card:focus-visible img {
+  transform: scale(1.08);
+}
+
+.movie-card:focus-visible {
+  outline: none;
+}
+
+/* Bordo chiaro per il focus: sta sull'immagine, così si ingrandisce con lei */
+.movie-card:focus-visible img {
+  outline: 3px solid #fff;
+}
+
+/* Niente transizione per chi ha chiesto di ridurre il movimento */
+@media (prefers-reduced-motion: reduce) {
+  .movie-card img {
+    transition: none;
+  }
 }
 
 /* Sagome mostrate durante il caricamento */

@@ -1,5 +1,6 @@
 import { Component } from 'react'
 import MovieModal from './MovieModal.jsx'
+import Poster from './Poster.jsx'
 
 // Locandina di un film. È un bottone, così si raggiunge anche con la tastiera:
 // il clic apre la modale con le recensioni.
@@ -19,12 +20,12 @@ class MovieCard extends Component {
   }
 
   render() {
-    const { Poster, Title } = this.props.movie
+    const { Poster: src, Title } = this.props.movie
 
     return (
       <>
         <button type="button" className="movie-card" onClick={this.openModal}>
-          <img src={Poster} alt={Title} />
+          <Poster src={src} title={Title} />
         </button>
         <MovieModal movie={this.props.movie} show={this.state.isOpen} onHide={this.closeModal} />
       </>

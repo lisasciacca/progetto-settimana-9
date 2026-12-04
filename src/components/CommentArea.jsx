@@ -2,6 +2,7 @@ import { Component } from 'react'
 import Alert from 'react-bootstrap/Alert'
 import Spinner from 'react-bootstrap/Spinner'
 import { authHeaders, COMMENTS_URL } from '../config.js'
+import AddComment from './AddComment.jsx'
 import CommentList from './CommentList.jsx'
 
 // Traduce l'errore in un messaggio che spiega il problema e cosa fare
@@ -11,9 +12,10 @@ const errorMessage = (error) => {
   return 'Unable to load reviews. Reopen the movie in a moment.'
 }
 
-// Area delle recensioni: le scarica quando si apre la modale.
+// Area delle recensioni: le scarica all'apertura della modale e dopo ogni modifica.
 // Prop:
 // - elementId: imdbID del film
+// - onMessage: funzione per mostrare un messaggio di conferma nella modale
 class CommentArea extends Component {
   state = {
     comments: [],
@@ -40,7 +42,7 @@ class CommentArea extends Component {
       if (!response.ok) throw new Error(`HTTP ${response.status}`)
 
       const comments = await response.json()
-      this.setState({ comments, isLoading: false })
+      this.setState({ comments, isLoading: false, error: '' })
     } catch (error) {
       if (error.name === 'AbortError') return
 
@@ -62,9 +64,20 @@ class CommentArea extends Component {
       )
     }
 
-    if (error) return <Alert variant="danger">{error}</Alert>
-
-    return <CommentList comments={comments} />
+    return (
+      <>
+        {error ? (
+          <Alert variant="danger">{error}</Alert>
+        ) : (
+          <CommentList comments={comments} onChange={this.loadComments} />
+        )}
+        <AddComment
+          elementId={this.props.elementId}
+          onChange={this.loadComments}
+          onMessage={this.props.onMessage}
+        />
+      </>
+    )
   }
 }
 

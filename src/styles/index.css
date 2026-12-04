@@ -95,7 +95,7 @@ body {
   background: none;
 }
 
-.movie-card img {
+.movie-card .poster {
   width: 100%;
   aspect-ratio: 2 / 3;
   object-fit: cover;
@@ -111,8 +111,8 @@ body {
   z-index: 1; /* resta sopra le locandine vicine */
 }
 
-.movie-card:hover img,
-.movie-card:focus-visible img {
+.movie-card:hover .poster,
+.movie-card:focus-visible .poster {
   transform: scale(1.08);
   box-shadow: 0 0 14px 3px rgba(255, 255, 255, 0.2); /* stacca anche le locandine nere dallo sfondo */
 }
@@ -122,13 +122,13 @@ body {
 }
 
 /* Bordo chiaro per il focus: sta sull'immagine, così si ingrandisce con lei */
-.movie-card:focus-visible img {
+.movie-card:focus-visible .poster {
   outline: 3px solid #fff;
 }
 
 /* Niente transizione per chi ha chiesto di ridurre il movimento */
 @media (prefers-reduced-motion: reduce) {
-  .movie-card img {
+  .movie-card .poster {
     transition: none;
   }
 }
@@ -156,6 +156,25 @@ body {
   }
 }
 
+/* Riquadro per le locandine che non si caricano */
+.poster-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  aspect-ratio: 2 / 3;
+  padding: 0.75rem;
+  overflow: hidden;
+  background-color: #2f2f2f;
+  color: #fff;
+  text-align: center;
+}
+
+.poster-fallback .bi {
+  font-size: 2rem;
+}
+
 /* Modale del film */
 .movie-modal-header {
   border-bottom: 2px solid #e50914;
@@ -165,9 +184,25 @@ body {
   max-height: 20rem;
 }
 
+.poster-fallback.movie-modal-poster {
+  width: 13rem;
+  margin: 0 auto;
+}
+
 .comment-list {
-  max-height: 20rem;
+  max-height: 30vh; /* in proporzione allo schermo, così il modulo resta in vista */
   overflow-y: auto; /* con molte recensioni scorre solo l'elenco */
+}
+
+/* Barre di scorrimento nascoste: si scorre con rotella, tocco o tastiera */
+.comment-list,
+.modal-dialog-scrollable .modal-body {
+  scrollbar-width: none;
+}
+
+.comment-list::-webkit-scrollbar,
+.modal-dialog-scrollable .modal-body::-webkit-scrollbar {
+  display: none;
 }
 
 .comment-stars {

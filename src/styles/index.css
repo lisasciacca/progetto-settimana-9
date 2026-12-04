@@ -3,6 +3,11 @@ body {
   color: #fff;
 }
 
+/* L'area principale riceve il focus solo da "Skip to content": non serve il bordo */
+main:focus {
+  outline: none;
+}
+
 /* Header */
 .site-navbar {
   background-color: #221f1f;
@@ -224,6 +229,11 @@ body {
 .btn.footer-link:hover,
 .nav-link.footer-link:hover {
   color: #fff;
+}
+
+/* Compensa il padding del primo bottone: la prima icona resta allineata ai link */
+.footer-socials {
+  margin-left: -0.5rem;
 }
 
 .btn.footer-social {

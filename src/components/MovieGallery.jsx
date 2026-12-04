@@ -63,17 +63,24 @@ class MovieGallery extends Component {
     }
   }
 
+  // Testo letto dagli screen reader; in caso di errore parla già l'avviso
+  statusMessage() {
+    const { isLoading, error, movies } = this.state
+
+    if (isLoading) return `Loading ${this.props.title}`
+    if (error) return ''
+    return `${this.props.title}: ${movies.length} ${movies.length === 1 ? 'movie' : 'movies'} loaded`
+  }
+
   render() {
     return (
       <section className="mb-4">
         <h2 className="h5 mb-4">{this.props.title}</h2>
 
-        {/* Un solo annuncio per riga agli screen reader, invece di uno per sagoma */}
-        {this.state.isLoading && (
-          <p className="visually-hidden" role="status">
-            Loading {this.props.title}
-          </p>
-        )}
+        {/* Sempre presente: cambiando il testo viene annunciata anche la fine del caricamento */}
+        <p className="visually-hidden" role="status">
+          {this.statusMessage()}
+        </p>
 
         {/* L'errore resta dentro la sua riga: le altre gallerie continuano a funzionare */}
         {this.state.error && (

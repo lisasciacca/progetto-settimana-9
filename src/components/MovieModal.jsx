@@ -41,14 +41,16 @@ class MovieModal extends Component {
         aria-labelledby={titleId}
       >
         <Modal.Header closeButton className="movie-modal-header">
-          <Modal.Title id={titleId}>{Title}</Modal.Title>
+          <Modal.Title as="h2" id={titleId} className="h4">
+            {Title}
+          </Modal.Title>
         </Modal.Header>
         <Modal.Body>
           {/* Su desktop locandina a sinistra e recensioni a destra, su telefono in colonna */}
           <Row className="g-4">
             <Col md={4} className="text-center">
               <Poster src={src} title={Title} decorative className="img-fluid movie-modal-poster" />
-              <p className="text-secondary mt-2 mb-0">{Year}</p>
+              <p className="text-body-secondary mt-2 mb-0">{Year}</p>
               {this.state.message && (
                 <Alert variant="success" className="mt-3 mb-0 text-start">
                   {this.state.message}

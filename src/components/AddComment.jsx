@@ -6,6 +6,8 @@ import Form from 'react-bootstrap/Form'
 import Row from 'react-bootstrap/Row'
 import { authHeaders, COMMENTS_URL } from '../config.js'
 
+const EMPTY_TEXT_ERROR = 'Write something before sending your review.'
+
 // Modulo per scrivere una recensione.
 // Prop:
 // - elementId: imdbID del film
@@ -33,7 +35,7 @@ class AddComment extends Component {
     const comment = this.state.text.trim()
 
     if (!comment) {
-      this.setState({ error: 'Write something before sending your review.' })
+      this.setState({ error: EMPTY_TEXT_ERROR })
       return
     }
 
@@ -62,12 +64,23 @@ class AddComment extends Component {
   render() {
     const { text, rate, isSending, error } = this.state
     const id = this.props.elementId
+    const errorId = `review-error-${id}`
+    // Il campo è da correggere solo se manca il testo, non se fallisce l'invio
+    const isTextMissing = error === EMPTY_TEXT_ERROR
 
     return (
       <Form onSubmit={this.handleSubmit} className="mt-3">
         <Form.Group className="mb-2" controlId={`review-text-${id}`}>
           <Form.Label>Your review</Form.Label>
-          <Form.Control as="textarea" rows={2} required value={text} onChange={this.handleTextChange} />
+          <Form.Control
+            as="textarea"
+            rows={2}
+            required
+            value={text}
+            onChange={this.handleTextChange}
+            aria-invalid={isTextMissing || undefined}
+            aria-describedby={isTextMissing ? errorId : undefined}
+          />
         </Form.Group>
 
         {/* Voto e bottone sulla stessa riga, per risparmiare altezza */}
@@ -91,7 +104,7 @@ class AddComment extends Component {
           </Col>
         </Row>
         {error && (
-          <Alert variant="danger" className="mt-2 mb-0">
+          <Alert id={errorId} variant="danger" className="mt-2 mb-0">
             {error}
           </Alert>
         )}

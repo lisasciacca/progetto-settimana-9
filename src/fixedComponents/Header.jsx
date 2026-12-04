@@ -51,7 +51,7 @@ class Header extends Component {
               <div className="d-flex align-items-center">
                 {/* Per ora KIDS, notifiche e account sono finti: hanno solo l'hover */}
                 <ActionButton text="KIDS" />
-                <ActionButton icon="bi-bell-fill" label="Notifiche" />
+                <ActionButton icon="bi-bell-fill" label="Notifications" />
                 <ActionButton icon="bi-person-fill" label="Account" />
               </div>
             </Navbar.Collapse>

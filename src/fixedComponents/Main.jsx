@@ -19,7 +19,8 @@ class Main extends Component {
     const { page, query } = this.props
 
     return (
-      <Container as="main" fluid className="p-4">
+      // tabIndex -1: il link "Skip to content" può portare qui il focus
+      <Container as="main" id="main-content" tabIndex={-1} fluid className="p-4">
         <Page title={page} />
         {/* La key rimonta la galleria a ogni nuova ricerca, così rifà la fetch */}
         {query ? (

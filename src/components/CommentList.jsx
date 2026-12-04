@@ -9,7 +9,7 @@ import SingleComment from './SingleComment.jsx'
 class CommentList extends Component {
   render() {
     if (this.props.comments.length === 0) {
-      return <p className="text-secondary">No reviews yet.</p>
+      return <p className="text-body-secondary">No reviews yet.</p>
     }
 
     return (

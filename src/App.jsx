@@ -24,6 +24,10 @@ class App extends Component {
   render() {
     return (
       <>
+        {/* Visibile solo con il focus da tastiera: salta la navbar */}
+        <a href="#main-content" className="visually-hidden-focusable d-block bg-white text-dark text-center p-2">
+          Skip to content
+        </a>
         <Header
           currentPage={this.state.page}
           searchKey={this.state.searchKey}

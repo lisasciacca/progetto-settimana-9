@@ -27,13 +27,13 @@ class Footer extends Component {
     return (
       <footer data-bs-theme="dark" className="site-footer py-5">
         <Container>
-          <div className="d-flex mb-3">
+          <div className="footer-socials d-flex mb-3">
             {SOCIALS.map((social) => (
               <ActionButton
                 key={social.label}
                 label={social.label}
                 icon={social.icon}
-                className="footer-link footer-social text-decoration-none ps-0 me-2"
+                className="footer-link footer-social text-decoration-none px-2 me-1"
               />
             ))}
           </div>
@@ -54,7 +54,7 @@ class Footer extends Component {
 
           <ActionButton text="Service Code" variant="outline-secondary" className="service-code rounded-0 my-3" />
 
-          <p className="small text-secondary mb-0">&copy; 1997-{new Date().getFullYear()} Netflix, Inc.</p>
+          <p className="small text-body-secondary mb-0">&copy; 1997-{new Date().getFullYear()} Netflix, Inc.</p>
         </Container>
       </footer>
     )

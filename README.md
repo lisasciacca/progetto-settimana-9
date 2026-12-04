@@ -1,6 +1,6 @@
 # NETFLIX - Clone in React
 
-Questa repository contiene il codice sorgente di un **clone di Netflix** realizzato in React come progetto settimanale per il corso di sviluppo web di Epicode. L'obiettivo è mostrare gallerie di film tramite l'API di OMDb, con ricerca e recensioni.
+Questa repository contiene il codice sorgente di un **clone di Netflix** realizzato in React come progetto settimanale per il corso di sviluppo web di Epicode. L'obiettivo è mostrare gallerie di film tramite l'API di OMDb, con ricerca, recensioni e una modalità dedicata ai bambini.
 
 ![React](https://img.shields.io/badge/React-19.3.1-61DAFB?style=flat-square&logo=react&logoColor=black) ![Vite](https://img.shields.io/badge/Vite-8.4.1-646CFF?style=flat-square&logo=vite&logoColor=white) ![React Bootstrap](https://img.shields.io/badge/React_Bootstrap-2.10.10-41E0FD?style=flat-square&logo=reactbootstrap&logoColor=black) ![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3.9-7952B3?style=flat-square&logo=bootstrap&logoColor=white) ![Bootstrap Icons](https://img.shields.io/badge/Bootstrap_Icons-1.13.1-7952B3?style=flat-square&logo=bootstrap&logoColor=white) ![OMDb API](https://img.shields.io/badge/OMDb-API-F5C518?style=flat-square) ![Strive API](https://img.shields.io/badge/Strive-Comments_API-E50914?style=flat-square)
 
@@ -25,17 +25,20 @@ Questa repository contiene il codice sorgente di un **clone di Netflix** realizz
 
 ## ✨ Funzionalità
 
-- **Header**: logo che riporta alla pagina principale, campo di ricerca, voci di pagina e bottoni KIDS, notifiche e account (voci e bottoni per ora senza azione).
-- **Barra della pagina**: titolo, menu **Genres** e due icone di vista, solo grafici.
+- **Header**: logo che riporta alla pagina principale, campo di ricerca, voci di pagina e bottoni KIDS, notifiche e account (KIDS attiva la modalità bambini; voci, notifiche e account per ora senza azione).
+- **Barra della pagina**: titolo, menu **Genres** e due icone di vista, solo grafici; in modalità bambini resta solo il titolo.
 - **Gallerie per saga**: tre righe (Pirates of the Caribbean, Step Up, Fast & Furious), ognuna con la propria `fetch` a OMDb al montaggio, annullata con `AbortController` allo smontaggio.
 - **Caricamento ed errori**: ogni riga mostra il proprio stato di caricamento e, se qualcosa va storto, un messaggio, senza bloccare le altre.
 - **Ricerca per titolo**: confermando con Invio i risultati prendono il posto delle righe; con il campo vuoto le righe tornano.
 - **Modale del film**: il clic su una locandina apre titolo, anno, locandina e recensioni; si chiude con la **×** o con Esc.
 - **Recensioni**: lettura all'apertura della modale, invio con testo e voto da 1 a 5, eliminazione; dopo ogni modifica l'elenco si ricarica.
+- **Modalità bambini**: il bottone **KIDS** cambia colori, nasconde la ricerca e mostra le righe di Toy Story, Shrek e Kung Fu Panda; premendolo di nuovo si torna alla vista normale.
+- **Carosello per bambini**: ogni riga tiene fino a 6 film e ne mostra 4 alla volta; con le frecce ai lati si scorre in un giro senza fine.
 - **Footer**: icone social, link in colonne, "Service Code" e copyright con l'anno corrente; icone, link e bottone sono senza azione.
-- **Layout responsive**: 2, 3 o 6 locandine per riga su telefono, tablet e desktop.
+- **Layout responsive**: 2, 3 o 6 locandine per riga su telefono, tablet e desktop; in modalità bambini 2 o 4.
 - **Animazione delle card**: la locandina si ingrandisce al passaggio del mouse e con il focus da tastiera.
-- **Accessibilità**: titoli come testo alternativo delle locandine, etichetta del campo di ricerca, voce "TV Shows" indicata come pagina attiva con `aria-current`, stati di caricamento ed errori annunciati agli screen reader, voto delle recensioni leggibile anche come testo, nomi per i bottoni con la sola icona, meno movimento per chi lo richiede.
+- **Accessibilità**: titoli come testo alternativo delle locandine, etichetta del campo di ricerca, link **Skip to content** per saltare la navbar, voce "TV Shows" indicata come pagina attiva con `aria-current`, caricamento (inizio e fine) ed errori annunciati agli screen reader, conferma e spostamento del focus dopo l'eliminazione di una recensione, campo della recensione segnato come non valido quando manca il testo, voto leggibile anche come testo, nomi per i bottoni con la sola icona, testi secondari più contrastati, meno movimento per chi lo richiede.
+- **SEO di base**: descrizione della pagina, titolo, favicon e `robots.txt`.
 
 ---
 
@@ -93,6 +96,9 @@ Altri comandi disponibili: `npm run build` (build di produzione), `npm run previ
 │   ├── img/                   immagini usate nei documenti
 │   ├── piano-di-lavoro.md     roadmap, criteri di accettazione e checklist
 │   └── progetto-del-sito.md   architettura e scelte di progettazione
+├── public/                    file copiati così come sono nella build
+│   ├── favicon.svg            icona della scheda del browser
+│   └── robots.txt             indicazioni per i motori di ricerca
 ├── src/
 │   ├── components/            componenti riutilizzabili e di contenuto
 │   │   ├── ActionButton.jsx   bottone con testo o icona
@@ -100,6 +106,7 @@ Altri comandi disponibili: `npm run build` (build di produzione), `npm run previ
 │   │   ├── CommentArea.jsx    caricamento delle recensioni di un film
 │   │   ├── CommentList.jsx    elenco delle recensioni
 │   │   ├── MovieCard.jsx      card di un film che apre la modale
+│   │   ├── MovieCarousel.jsx  carosello di locandine della modalità bambini
 │   │   ├── MovieGallery.jsx   riga di film con fetch, caricamento ed errori
 │   │   ├── MovieModal.jsx     finestra con dettagli e recensioni
 │   │   ├── Page.jsx           barra con titolo, menu Genres e icone di vista
@@ -130,6 +137,9 @@ Aggiunte oltre la traccia, con il motivo della scelta. **Nel piano** indica ciò
 
 - **Navigazione tra le pagine** (nel piano, per ora **disattivata** in corso d'opera): è già realizzata, con lo stesso componente `Page` per tutte le pagine e la funzione per cambiarle passata come prop. Il clic sulle voci è disabilitato; si riattiva con `PAGE_LINKS_ENABLED` in `Header.jsx`. Gestito da js.
 - **Hover sulle voci senza azione** (nel piano): il sito risponde al mouse anche dove non c'è ancora una funzione. Gestito da css.
+- **Modalità bambini** (nel piano): colori più vivaci, locandine più grandi e arrotondate ed emoji accanto ai titoli, per una schermata semplice da usare. Gestito da js e css.
+- **Carosello senza fine** (in corso d'opera): mostra 4 locandine grandi senza rinunciare agli altri film; scorre solo con le frecce, senza movimento automatico. Gestito da js e css.
+- **Ricerca nascosta ai bambini** (in corso d'opera): OMDb non filtra per età, quindi una ricerca libera potrebbe mostrare film non adatti. Gestito da js.
 - **Sagome delle card con spinner** (in corso d'opera): occupano lo spazio delle locandine, così la pagina non salta e il caricamento è evidente. Gestito da js e css.
 - **Film ordinati per anno** (in corso d'opera): in ogni riga si parte dal film uscito per primo, così la saga si legge in ordine di uscita. Gestito da js.
 - **Spazio di 12px tra le card** (in corso d'opera): le locandine risultano meglio separate. Gestito da css.
@@ -141,6 +151,8 @@ Aggiunte oltre la traccia, con il motivo della scelta. **Nel piano** indica ciò
 - **Conferma di invio sotto la locandina** (in corso d'opera): il messaggio resta visibile a sinistra senza allungare la colonna delle recensioni. Gestito da js.
 - **Modale senza barre di scorrimento visibili** (in corso d'opera): aspetto più pulito; il contenuto si scorre comunque con rotella, tocco o tastiera. Gestito da css.
 - **Messaggi di errore in inglese** (cambiati in corso d'opera): il piano li prevedeva in italiano, poi si è scelta la coerenza con l'interfaccia. Gestito da js.
+- **Skip to content** (in corso d'opera): da tastiera si arriva ai film senza attraversare tutta la navbar. Gestito da html e css.
+- **SEO di base** (in corso d'opera): descrizione, titolo più chiaro, favicon e `robots.txt`. Gestito da html.
 
 ---
 
@@ -165,6 +177,12 @@ Vite rende disponibili al codice dell'applicazione solo le variabili d'ambiente 
 
 **Dove vengono salvate le ricerche recenti?**
 Nel `localStorage` del browser: restano dopo aver ricaricato la pagina, ma solo su quel browser. Si cancellano con **Clear history**.
+
+**Perché in modalità bambini non c'è la ricerca?**
+I risultati di OMDb non sono filtrati per età, quindi vengono proposte solo le saghe scelte.
+
+**Come si scorre il carosello?**
+Con le frecce ai lati di ogni riga, con un clic oppure raggiungendole con Tab e premendo Invio. Arrivati in fondo si ricomincia.
 
 **La ricerca parte mentre si scrive?**
 No, si conferma con Invio: parte così una sola richiesta a OMDb per ricerca.

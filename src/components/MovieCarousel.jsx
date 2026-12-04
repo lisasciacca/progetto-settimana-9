@@ -23,28 +23,68 @@ const buildSlides = (movies) => {
   return slides
 }
 
-// Carosello di locandine che si ripete all'infinito. Scorre solo con le frecce.
+// Carosello di locandine che si ripete all'infinito. Scorre con le frecce ai lati
+// o con i tasti freccia sinistra e destra.
 // Prop:
 // - movies: film da mostrare
 // - title: titolo della riga, usato per dare un nome alle frecce
 class MovieCarousel extends Component {
+  handleKeyDown = (e) => {
+    const carousel = e.currentTarget
+    // I tasti premuti nella modale arrivano fin qui, ma non devono muovere il carosello
+    if (!carousel.contains(e.target)) return
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
+
+    const forward = e.key === 'ArrowRight'
+    const cards = Array.from(carousel.querySelectorAll('.carousel-item.active .movie-card'))
+    const position = cards.indexOf(e.target)
+
+    // Tra una locandina e l'altra della stessa schermata ci pensa Main
+    if (position !== -1 && position !== (forward ? cards.length - 1 : 0)) return
+
+    const control = carousel.querySelector(forward ? '.carousel-control-next' : '.carousel-control-prev')
+    if (!control) return // una sola schermata: non c'è niente da scorrere
+
+    e.preventDefault()
+    e.stopPropagation()
+
+    // Se si partiva da una locandina, a scorrimento finito il focus va sulla successiva
+    if (position !== -1) {
+      this.pendingFocus = { carousel, forward }
+    }
+    control.click()
+  }
+
+  handleSlid = (index) => {
+    if (!this.pendingFocus) return
+
+    const { carousel, forward } = this.pendingFocus
+    this.pendingFocus = null
+    const cards = carousel.querySelectorAll(`[data-slide="${index}"] .movie-card`)
+    cards[forward ? 0 : cards.length - 1]?.focus()
+  }
+
   render() {
     const slides = buildSlides(this.props.movies)
 
     return (
-      // keyboard e touch spenti: i gesti fatti nella modale non devono muovere il carosello
+      // keyboard e touch di React Bootstrap spenti: i gesti fatti nella modale non devono
+      // muovere il carosello. I tasti freccia sono gestiti da handleKeyDown
       <Carousel
         interval={null}
         indicators={false}
         controls={slides.length > 1}
         keyboard={false}
         touch={false}
+        onKeyDown={this.handleKeyDown}
+        onSlid={this.handleSlid}
         prevLabel={`Previous ${this.props.title} movies`}
         nextLabel={`Next ${this.props.title} movies`}
         className="movie-carousel"
       >
         {slides.map((slide, index) => (
-          <Carousel.Item key={index}>
+          <Carousel.Item key={index} data-slide={index}>
             <Row xs={2} md={4} className="gallery-row">
               {slide.map((movie) => (
                 <Col key={movie.imdbID}>

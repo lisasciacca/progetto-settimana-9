@@ -273,6 +273,14 @@ main:focus {
   width: 2.5rem;
 }
 
+/* Bootstrap toglie il bordo del focus alle frecce del carosello: qui torna visibile */
+.movie-carousel .carousel-control-prev:focus-visible,
+.movie-carousel .carousel-control-next:focus-visible {
+  outline: 3px solid #ffd23f;
+  outline-offset: -3px;
+  opacity: 1;
+}
+
 /* Modalità bambini: blu notte, viola e giallo */
 body.kids-mode {
   background-color: #1e1b5e;

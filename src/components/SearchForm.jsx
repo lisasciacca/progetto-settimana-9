@@ -72,7 +72,30 @@ class SearchForm extends Component {
     this.focusInputAndClose()
   }
 
+  // Frecce su e giù: spostano il focus tra il campo e le ricerche recenti
+  moveInHistory = (e) => {
+    if (this.state.history.length === 0) return
+    e.preventDefault()
+
+    if (!this.state.isOpen) {
+      this.openHistory()
+      return
+    }
+
+    const items = [
+      document.getElementById('search-movie'),
+      ...e.currentTarget.querySelectorAll('.recent-item'),
+    ]
+    const step = e.key === 'ArrowDown' ? 1 : -1
+    items[items.indexOf(e.target) + step]?.focus()
+  }
+
   handleKeyDown = (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      this.moveInHistory(e)
+      return
+    }
+
     if (e.key === 'Escape' && this.state.isOpen) {
       e.preventDefault() // il primo Esc chiude l'elenco senza cancellare il testo
       this.focusInputAndClose()

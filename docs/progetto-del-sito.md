@@ -18,7 +18,7 @@ Documento collegato: `piano-di-lavoro.md` (roadmap, criteri di accettazione e ch
 
 ### Modello di lavoro
 
-**Processo iterativo e incrementale, con pianificazione iniziale e board in stile Kanban.**
+**Processo iterativo e incrementale, con pianificazione iniziale.**
 
 - Analisi, roadmap e documentazione precedono lo sviluppo.
 - Priorità, piccoli incrementi, commit frequenti e criteri di accettazione permettono di adattare il progetto in corsa.
@@ -38,6 +38,7 @@ src/
 │   ├── Page
 │   ├── MovieGallery
 │   ├── MovieCard
+│   ├── MovieCarousel
 │   ├── Poster
 │   ├── MovieModal
 │   ├── CommentArea
@@ -62,6 +63,7 @@ App
 │   ├── Page                    titolo, menu "Genres", icone di vista
 │   │   └── ActionButton × 2
 │   └── MovieGallery × 3        una section per saga
+│       ├── MovieCarousel       solo in modalità bambini
 │       └── MovieCard × 6
 │           ├── Poster
 │           └── MovieModal      recensioni (sezione 10)
@@ -76,7 +78,7 @@ App
 
 ```
                        App
-              stato: page, query
+          stato: page, query, isKids
               /                  \
    cambio pagina                  page, query
    e ricerca                          \
@@ -92,6 +94,7 @@ App
 |---|---|---|
 | Pagina attiva | `App` | Si sceglie in `Header` e si mostra in `Main` |
 | Ricerca confermata | `App` | Nasce nella header e cambia il contenuto del main |
+| Modalità bambini (`isKids`) | `App` | Si attiva in `Header` e cambia `Main` e i colori |
 | Testo in digitazione | `SearchForm` | Interessa solo il campo, fino all'invio |
 | Ricerche recenti | `SearchForm`, salvate nel `localStorage` | Restano anche dopo aver ricaricato la pagina |
 | Film, caricamento, errore | `MovieGallery` | Ogni galleria è indipendente dalle altre |
@@ -101,16 +104,16 @@ App
 ## 5. Componenti
 
 ### App
-Coordina la pagina: conserva pagina attiva e ricerca. Il cambio di pagina, oggi disattivato, azzera la ricerca e svuota il campo.
+Coordina la pagina: conserva pagina attiva e ricerca. Il cambio di pagina, oggi disattivato, azzera la ricerca e svuota il campo. Accende e spegne la modalità bambini, aggiungendo una classe al `body` per cambiare i colori, e contiene il link "Skip to content".
 
 ### Header
-Contiene la navbar. Le voci (Home, TV Shows, Movies, Recently Added, My List) nascono da un elenco, così aggiungerne una non richiede nuova struttura. La navbar resta dentro `Header` per tenere insieme tutto ciò che sta in cima al sito. Il cambio di pagina è realizzato ma disattivato con un'unica costante: le voci hanno solo l'hover.
+Contiene la navbar. Le voci (Home, TV Shows, Movies, Recently Added, My List) nascono da un elenco, così aggiungerne una non richiede nuova struttura. La navbar resta dentro `Header` per tenere insieme tutto ciò che sta in cima al sito. Il cambio di pagina è realizzato ma disattivato con un'unica costante: le voci hanno solo l'hover. Il pulsante KIDS attiva la modalità bambini, in cui la ricerca è nascosta.
 
 ### SearchForm
-Campo di ricerca con input controllato e una lente decorativa. Con l'invio comunica il testo verso l'alto; un invio a campo vuoto riporta alle gallerie. Conserva le ultime 5 ricerche, senza doppioni, e le propone sotto il campo: si possono ripetere, chiudere con Esc e cancellare.
+Campo di ricerca con input controllato e una lente decorativa. Con l'invio comunica il testo verso l'alto; un invio a campo vuoto riporta alle gallerie. Conserva le ultime 5 ricerche, senza doppioni, e le propone sotto il campo: si possono ripetere, chiudere con Esc e cancellare. Le frecce su e giù scorrono l'elenco.
 
 ### ActionButton
-Unico componente per i pulsanti del sito. Le prop definiscono testo, icona, nome accessibile, variante, classi e azione al clic. Senza azione il pulsante reagisce al mouse ma non fa nulla: per attivarlo in futuro basta passargliela.
+Unico componente per i pulsanti del sito. Le prop definiscono testo, icona, nome accessibile, variante, classi e azione al clic. Senza azione il pulsante reagisce al mouse ma non fa nulla: per attivarlo in futuro basta passargliela. Per i pulsanti che si accendono e si spengono riceve anche lo stato premuto.
 
 ### Main
 Decide cosa mostrare:
@@ -120,9 +123,12 @@ Decide cosa mostrare:
 | Pagina "TV Shows", nessuna ricerca | Barra e 3 gallerie: Pirates of the Caribbean, Step Up, Fast & Furious |
 | Altra pagina, nessuna ricerca (oggi non raggiungibile) | Solo la barra con il titolo |
 | Ricerca attiva | Barra e galleria dei risultati |
+| Modalità bambini | Titolo "Kids" e 3 caroselli: Toy Story, Shrek, Kung Fu Panda |
+
+Gestisce anche i tasti freccia sulle locandine.
 
 ### Page
-Barra con il titolo della pagina (`h1`, ricevuto come prop), il menu "Genres" e le due icone di vista, tutti finti tranne il titolo. Un solo componente serve tutte le pagine.
+Barra con il titolo della pagina (`h1`, ricevuto come prop), il menu "Genres" e le due icone di vista, tutti finti tranne il titolo. In modalità bambini resta solo il titolo. Un solo componente serve tutte le pagine.
 
 ### MovieGallery
 È una `section` che riceve come prop il titolo da mostrare e la parola da cercare su OMDb. Per aggiungere una saga basta una nuova coppia.
@@ -137,10 +143,14 @@ Barra con il titolo della pagina (`h1`, ricevuto come prop), il menu "Genres" e 
 - Scarta i risultati senza locandina, ne mostra al massimo 6 e li ordina per anno, dal più vecchio.
 - Gestisce tre situazioni: caricamento (sagome delle card con spinner), errore (messaggio in inglese), dati.
 - Annulla la richiesta se il componente viene rimosso.
+- In modalità bambini mostra un'emoji decorativa accanto al titolo e le locandine in un carosello.
 - Ogni titolo diverso crea una nuova galleria, che esegue una nuova richiesta.
 
 ### MovieCard
 Mostra la locandina di un film. È un vero pulsante, quindi raggiungibile da tastiera, e apre la modale. Il titolo del film è il testo alternativo dell'immagine.
+
+### MovieCarousel
+Mostra 4 locandine alla volta, fino a 6 film per riga, in un giro senza fine. Si usa il `Carousel` di React Bootstrap, senza scorrimento automatico: avanza con le frecce ai lati o con i tasti freccia. I gesti fatti nella modale non lo muovono.
 
 ### Poster
 Mostra l'immagine della locandina, nella card e nella modale. Se l'indirizzo fornito da OMDb non funziona, la sostituisce con un riquadro con il titolo.
@@ -172,7 +182,7 @@ I test usano l'ambiente `Netflix`, con la chiave conservata nella variabile `omd
 | Ricerca `Furious`, solo film | `totalResults` 188; i primi 6 risultati appartengono alla saga e hanno la locandina |
 | Ricerca `Pirates of the Caribbean`, senza filtro sul tipo | `totalResults` 33; primi 5 film della saga, al sesto posto un videogioco: serve `type` = `movie` |
 | Ricerca `Step Up`, senza filtro sul tipo | `totalResults` 51; i primi 6 risultati sono film della saga con locandina |
-| Commenti: lettura, invio ed eliminazione | Non provati su Postman: lettura e invio verificati dall'applicazione, eliminazione da verificare |
+| Commenti: lettura, invio ed eliminazione | Non provati su Postman: lettura, invio ed eliminazione verificati dall'applicazione |
 
 ![Postman: ricerca "Harry Potter" su OMDb, con risposta 200 e array Search](img/postman-omdb-harry-potter.png)
 
@@ -182,9 +192,9 @@ Una ricerca senza risultati restituisce comunque status 200: oltre allo status v
 
 | Funzionanti | Finti, con effetto hover |
 |---|---|
-| Logo (ritorno alla pagina principale) | KIDS, notifiche, account |
+| Logo (ritorno alla pagina principale) | Notifiche, account |
 | Ricerche recenti (aggiunta extra) | Voci di pagina nella header, menu "Genres" e icone di vista |
-| Ricerca | Icone social |
+| Ricerca e KIDS | Icone social |
 | Gallerie | Link del footer |
 | Modale delle recensioni | "Service Code" |
 
@@ -192,17 +202,30 @@ Gli elementi finti reagiscono al mouse ma non portano a nulla. L'hover esteso a 
 
 ## 8. UX/UI e accessibilità
 
-| Schermo | Locandine per riga |
-|---|---|
-| Telefono | 2 |
-| Tablet | 3 |
-| Desktop | 6 |
+| Schermo | Locandine per riga | Modalità bambini |
+|---|---|---|
+| Telefono | 2 | 2 |
+| Tablet | 3 | 4 |
+| Desktop | 6 | 4 |
 
 - Le locandine si ingrandiscono al passaggio del mouse e con il focus da tastiera.
 - Con la preferenza di movimento ridotto la transizione è disattivata.
 - Pulsanti con sole icone, menu e campi hanno un nome comprensibile.
 - Caricamenti, errori e conferme sono annunciati dagli screen reader.
-- Il bordo di focus resta visibile.
+- Il bordo di focus resta visibile, anche sulle frecce del carosello.
+- Il link "Skip to content" permette di saltare la navbar.
+- Da una locandina le frecce spostano il focus: sinistra e destra nella riga, su e giù tra le righe.
+- La pagina ha descrizione, titolo, favicon e `robots.txt`.
+
+### Audit Lighthouse (4 dicembre 2026, build di anteprima)
+
+| Prova | Prestazioni | Accessibilità | Best practice | SEO |
+|---|---|---|---|---|
+| Home, desktop | 99 | 100 | 100 | 100 |
+| Home, mobile | 86 | 100 | 100 | 100 |
+| Modale (Snapshot, controlli superati) | non valutate | 28/28 | 4/4 | 6/6 |
+
+La categoria sperimentale "Agentic Browsing" non è stata considerata. I controlli automatici coprono solo una parte dell'accessibilità.
 
 ## 9. Scelte e alternative
 
@@ -211,6 +234,8 @@ Gli elementi finti reagiscono al mouse ma non portano a nulla. L'hover esteso a 
 | Pagine gestite con lo stato (oggi disattivate) | React Router | Non ancora visto; ricaricando si torna a "TV Shows" |
 | Menu "Genres" con il select di React Bootstrap | Componente Dropdown | Il select è già stato affrontato nel corso |
 | Query string con `URLSearchParams` | Composizione manuale | È nel corso e nella soluzione del docente |
+| `Carousel` di React Bootstrap in modalità bambini | Righe con 6 card piccole | Card più grandi senza rinunciare agli altri film |
+| Ricerca nascosta in modalità bambini | Ricerca libera | OMDb non filtra per età |
 | Un solo `ActionButton` | Un componente per ogni pulsante | Meno duplicazioni |
 | Saghe nelle gallerie | Categorie per genere | OMDb cerca per titolo |
 
@@ -250,9 +275,9 @@ MovieCard                 stato: modale aperta o chiusa
 | 3. Rifinitura | Stile della modale, animazioni, responsive, accessibilità, README | Il sito è pronto per la consegna |
 | 4. Extra | Pagine della header, modalità bambini | Aggiunte personali |
 
-### Pagina kids (extra)
+### Modalità bambini (extra, realizzata)
 
-Saghe riservate alla pagina kids: **Toy Story, Shrek e Kung Fu Panda**. Le ricerche sono da provare prima dell'implementazione.
+Saghe riservate: **Toy Story, Shrek e Kung Fu Panda**. Colori blu notte, viola e giallo, locandine arrotondate, caroselli da 4 e ricerca nascosta. Premendo di nuovo KIDS si torna alla vista normale.
 
 ## 12. Flow chart e accessibilità
 
@@ -291,6 +316,19 @@ Caricamento recensioni
               │
               └── "Delete" ───► recensione rimossa, esito annunciato,
                                 focus sul titolo delle recensioni
+```
+
+### Tastiera
+
+```
+Locandina con il focus
+        ├── ← →  ──► locandina precedente o successiva
+        │            (nel carosello, ai bordi, scorre la schermata)
+        ├── ↑ ↓  ──► riga sopra o sotto
+        └── Invio ─► modale
+
+Campo di ricerca
+        └── ↑ ↓  ──► ricerche recenti
 ```
 
 ### Chiusura

@@ -151,7 +151,7 @@ Il livello della tabella indica la priorità del passo; le etichette distinguono
 
 - [x] `fixedComponents` contiene la struttura principale del sito: `Header`, `Main` (con le section al suo interno) e `Footer`.
 - [x] Caricamento della home → navbar con logo, link, ricerca, "KIDS", campanella e account. [Traccia]
-- [ ] Clic sul logo → ritorno alla pagina principale. [Traccia]
+- [x] Clic sul logo → ritorno alla pagina principale. [Traccia]
 - [ ] L'intestazione mostra "TV Shows", il menu "Genres" e le due icone di vista, solo grafici. [Traccia]
 - [ ] Il footer contiene icone social, link in colonne, "Service Code" e copyright. [Traccia]
 - [ ] In tutto il sito link e pulsanti finti hanno l'effetto hover, ma non portano a nulla. [Extra]
@@ -190,7 +190,7 @@ Il livello della tabella indica la priorità del passo; le etichette distinguono
 
 - [x] Fetch in corso → loader. [Traccia: facoltativo]
 - [ ] Risposta HTTP non valida → messaggio di errore. [Traccia: facoltativo]
-- [ ] Risposta con `Response: "False"` → messaggio comprensibile, con l'app ancora usabile.
+- [x] Risposta con `Response: "False"` → messaggio comprensibile, con l'app ancora usabile.
 - [ ] Errore in una galleria → le altre restano visibili.
 - [ ] Caricamenti ed errori sono annunciati dagli screen reader.
 
@@ -213,19 +213,19 @@ Il livello della tabella indica la priorità del passo; le etichette distinguono
 
 - [x] Clic su una locandina → modale con titolo e recensioni del film. [Traccia]
 - [x] Invio di testo e voto da 1 a 5 → conferma e nuova recensione, senza ricaricare la pagina. [Traccia]
-- [ ] Clic su "Delete" → la recensione scompare dalla lista. [Traccia]
-- [ ] Dopo l'eliminazione l'esito è annunciato e il focus passa al titolo delle recensioni.
-- [ ] Invio con testo vuoto → nessuna richiesta e indicazione di cosa correggere.
+- [x] Clic su "Delete" → la recensione scompare dalla lista. [Traccia]
+- [x] Dopo l'eliminazione l'esito è annunciato e il focus passa al titolo delle recensioni.
+- [x] Invio con testo vuoto → nessuna richiesta e indicazione di cosa correggere.
 - [ ] Token non valido o errore di rete sui commenti → avviso.
 - [ ] Chiusura e apertura di un altro film → nessun dato del film precedente.
-- [ ] Tab e Invio su una locandina → apertura della modale.
-- [ ] Esc → chiusura della modale e focus di nuovo sulla locandina.
+- [x] Tab e Invio su una locandina → apertura della modale.
+- [x] Esc → chiusura della modale e focus di nuovo sulla locandina.
 - [ ] I campi del modulo hanno un'etichetta e la conferma di invio è annunciata.
 
 ### 18. Analisi della modale
 > Una prova su schermi diversi fa emergere ciò che si può semplificare.
 
-- [ ] La modale è provata a 360 px e su desktop, annotando i problemi per priorità (alta, media o bassa).
+- [x] La modale è provata a 360 px e su desktop, annotando i problemi per priorità (alta, media o bassa).
 
 ### 19. Stile e layout della modale
 > Leggibilità e coerenza con il resto del sito guidano lo stile.
@@ -249,14 +249,14 @@ Il livello della tabella indica la priorità del passo; le etichette distinguono
 > Il film selezionato deve risaltare a colpo d'occhio.
 
 - [x] Mouse su una locandina → effetto hover come nel video. [Traccia]
-- [ ] Focus da tastiera su una locandina → evidenza equivalente all'hover.
+- [x] Focus da tastiera su una locandina → evidenza equivalente all'hover.
 - [ ] Con la preferenza di movimento ridotto le animazioni sono disattivate o minime.
 
 ### 21. Analisi UX/UI e media query
 > La navigazione deve risultare comoda su qualsiasi dispositivo.
 
 - [ ] Su desktop ogni riga mostra 6 locandine; su schermi più piccoli il numero si riduce. [Traccia]
-- [ ] A 360 px non c'è scorrimento orizzontale della pagina.
+- [x] A 360 px non c'è scorrimento orizzontale della pagina.
 
 ### 22. Miglioramento UX/UI
 > È il momento di rifinire i dettagli e uniformare l'interfaccia.
@@ -274,7 +274,7 @@ Il livello della tabella indica la priorità del passo; le etichette distinguono
 ## Fase 7: Accessibilità
 
 ### 23. Audit di accessibilità
-- [ ] Percorso completo solo da tastiera (ricerca, modale, invio, eliminazione)
+- [x] Percorso completo solo da tastiera (ricerca, modale, invio, eliminazione)
 - [ ] Audit Lighthouse e axe
 - [ ] Prova con uno screen reader
 - [ ] Controllo dei contrasti
@@ -283,9 +283,9 @@ Il livello della tabella indica la priorità del passo; le etichette distinguono
 ### 24. Miglioramento accessibilità
 > Ogni funzione deve restare utilizzabile con le tecnologie assistive.
 
-- [ ] Il punteggio di accessibilità Lighthouse della home è almeno 90.
+- [x] Il punteggio di accessibilità Lighthouse della home è almeno 90.
 - [ ] La scansione axe di home e modale non rileva problemi critici o seri.
-- [ ] Il percorso completo funziona senza mouse, con il focus sempre visibile.
+- [x] Il percorso completo funziona senza mouse, con il focus sempre visibile.
 
 **Chiusura fase:**
 
@@ -320,9 +320,9 @@ Il livello della tabella indica la priorità del passo; le etichette distinguono
 ### 28. Modalità bambini
 > Una schermata semplice e colorata aiuta i più piccoli a trovare un film.
 
-- [ ] Attivazione di "KIDS" → meno card, più colori e icone o emoji semplici.
-- [ ] Disattivazione della modalità bambini → ritorno alla vista normale.
-- [ ] La pagina kids mostra le gallerie di Toy Story, Shrek e Kung Fu Panda.
+- [x] Attivazione di "KIDS" → meno card, più colori e icone o emoji semplici.
+- [x] Disattivazione della modalità bambini → ritorno alla vista normale.
+- [x] La pagina kids mostra le gallerie di Toy Story, Shrek e Kung Fu Panda.
 
 **Chiusura fase:**
 
@@ -333,9 +333,13 @@ Il livello della tabella indica la priorità del passo; le etichette distinguono
 
 ### Aggiunte nate in corso d'opera
 
-- [ ] Durante il caricamento ogni riga mostra le sagome delle card con uno spinner.
-- [ ] I film di ogni riga sono ordinati per anno, dal più vecchio.
+- [x] Durante il caricamento ogni riga mostra le sagome delle card con uno spinner.
+- [x] I film di ogni riga sono ordinati per anno, dal più vecchio.
 - [x] Le ricerche recenti (fino a 5) si possono ripetere, chiudere con Esc e cancellare.
+- [x] In modalità bambini ogni riga è un carosello senza fine con 4 locandine visibili.
+- [x] I tasti freccia spostano il focus tra locandine, righe e ricerche recenti.
+- [x] Il link "Skip to content" salta la navbar.
+- [x] La pagina ha descrizione, titolo, favicon e `robots.txt`.
 - [ ] Una locandina che non si carica è sostituita da un riquadro con il titolo.
 
 ---

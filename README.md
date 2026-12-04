@@ -25,13 +25,13 @@ Questa repository contiene il codice sorgente di un **clone di Netflix** realizz
 
 ## ✨ Funzionalità
 
-- **Header**: logo che riporta alla pagina principale, voci di pagina, campo di ricerca e bottoni KIDS, notifiche e account (per ora senza azione).
+- **Header**: logo che riporta alla pagina principale, campo di ricerca, voci di pagina e bottoni KIDS, notifiche e account (voci e bottoni per ora senza azione).
 - **Gallerie per saga**: tre righe (Pirates of the Caribbean, Step Up, Fast & Furious), ognuna con la propria `fetch` a OMDb al montaggio, annullata con `AbortController` allo smontaggio.
 - **Caricamento ed errori**: ogni riga mostra il proprio stato di caricamento e, se qualcosa va storto, un messaggio, senza bloccare le altre.
 - **Ricerca per titolo**: confermando con Invio i risultati prendono il posto delle righe; con il campo vuoto le righe tornano.
 - **Layout responsive**: 2, 3 o 6 locandine per riga su telefono, tablet e desktop.
 - **Animazione delle card**: la locandina si ingrandisce al passaggio del mouse e con il focus da tastiera.
-- **Accessibilità**: titoli come testo alternativo delle locandine, etichetta del campo di ricerca, pagina attiva indicata con `aria-current`, stati di caricamento ed errori annunciati agli screen reader, meno movimento per chi lo richiede.
+- **Accessibilità**: titoli come testo alternativo delle locandine, etichetta del campo di ricerca, voce "TV Shows" indicata come pagina attiva con `aria-current`, stati di caricamento ed errori annunciati agli screen reader, meno movimento per chi lo richiede.
 
 ---
 
@@ -116,7 +116,7 @@ Altri comandi disponibili: `npm run build` (build di produzione), `npm run previ
 
 Aggiunte oltre la traccia, con il motivo della scelta. **Nel piano** indica ciò che era già previsto in progettazione; **in corso d'opera** ciò che è venuto in mente durante lo sviluppo.
 
-- **Navigazione tra le pagine** (nel piano): ogni voce della header apre una pagina con il proprio titolo, riusando lo stesso componente `Page`; la funzione per cambiare pagina è passata come prop. Gestito da js.
+- **Navigazione tra le pagine** (nel piano, per ora **disattivata** in corso d'opera): è già realizzata, con lo stesso componente `Page` per tutte le pagine e la funzione per cambiarle passata come prop. Il clic sulle voci è disabilitato; si riattiva con `PAGE_LINKS_ENABLED` in `Header.jsx`. Gestito da js.
 - **Hover sulle voci senza azione** (nel piano): il sito risponde al mouse anche dove non c'è ancora una funzione. Gestito da css.
 - **Sagome delle card con spinner** (in corso d'opera): occupano lo spazio delle locandine, così la pagina non salta e il caricamento è evidente. Gestito da js e css.
 - **Film ordinati per anno** (in corso d'opera): in ogni riga si parte dal film uscito per primo, così la saga si legge in ordine di uscita. Gestito da js.

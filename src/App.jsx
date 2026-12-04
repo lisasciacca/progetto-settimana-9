@@ -1,4 +1,5 @@
 import { Component } from 'react'
+import Footer from './fixedComponents/Footer.jsx'
 import Header from './fixedComponents/Header.jsx'
 import Main from './fixedComponents/Main.jsx'
 
@@ -30,6 +31,7 @@ class App extends Component {
           onSearch={this.handleSearch}
         />
         <Main page={this.state.page} query={this.state.query} />
+        <Footer />
       </>
     )
   }

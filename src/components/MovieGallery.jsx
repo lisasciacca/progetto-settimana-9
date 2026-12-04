@@ -5,6 +5,7 @@ import Row from 'react-bootstrap/Row'
 import Spinner from 'react-bootstrap/Spinner'
 import { checkOmdb, omdbUrl } from '../config.js'
 import MovieCard from './MovieCard.jsx'
+import MovieCarousel from './MovieCarousel.jsx'
 
 // Traduce l'errore in un messaggio che spiega il problema e cosa fare
 const errorMessage = (error) => {
@@ -16,13 +17,15 @@ const errorMessage = (error) => {
   return 'Unable to load movies. Reload the page in a moment.'
 }
 
-// Quante locandine mostra una riga: serve anche per le sagome del caricamento
+// Quanti film tiene una riga: serve anche per le sagome del caricamento
 const CARDS_PER_ROW = 6
 
 // Una riga di film: al montaggio li scarica da OMDb e mostra fino a 6 locandine.
 // Prop:
 // - title: titolo della riga
 // - query: testo da cercare su OMDb
+// - icon: emoji decorativa accanto al titolo (facoltativa)
+// - carousel: true per mostrare 4 locandine alla volta in un carosello
 class MovieGallery extends Component {
   state = {
     movies: [],
@@ -73,9 +76,20 @@ class MovieGallery extends Component {
   }
 
   render() {
+    const { title, icon, carousel } = this.props
+    const columns = carousel ? 4 : CARDS_PER_ROW // locandine visibili insieme su desktop
+    const hasMovies = this.state.movies.length > 0
+
     return (
       <section className="mb-4">
-        <h2 className="h5 mb-4">{this.props.title}</h2>
+        <h2 className="h5 mb-4">
+          {icon && (
+            <span className="me-2" aria-hidden="true">
+              {icon}
+            </span>
+          )}
+          {title}
+        </h2>
 
         {/* Sempre presente: cambiando il testo viene annunciata anche la fine del caricamento */}
         <p className="visually-hidden" role="status">
@@ -89,22 +103,26 @@ class MovieGallery extends Component {
           </Alert>
         )}
 
-        <Row xs={2} md={3} lg={6} className="gallery-row">
-          {/* Durante il caricamento le sagome occupano il posto delle locandine */}
-          {this.state.isLoading &&
-            Array.from({ length: CARDS_PER_ROW }, (_, index) => (
-              <Col key={index} aria-hidden="true">
-                <div className="card-skeleton">
-                  <Spinner animation="border" variant="light" />
-                </div>
+        {carousel && hasMovies ? (
+          <MovieCarousel movies={this.state.movies} title={title} />
+        ) : (
+          <Row xs={2} md={carousel ? 4 : 3} lg={columns} className={`gallery-row ${carousel ? 'carousel-space' : ''}`}>
+            {/* Durante il caricamento le sagome occupano il posto delle locandine */}
+            {this.state.isLoading &&
+              Array.from({ length: columns }, (_, index) => (
+                <Col key={index} aria-hidden="true">
+                  <div className="card-skeleton">
+                    <Spinner animation="border" variant="light" />
+                  </div>
+                </Col>
+              ))}
+            {this.state.movies.map((movie) => (
+              <Col key={movie.imdbID}>
+                <MovieCard movie={movie} />
               </Col>
             ))}
-          {this.state.movies.map((movie) => (
-            <Col key={movie.imdbID}>
-              <MovieCard movie={movie} />
-            </Col>
-          ))}
-        </Row>
+          </Row>
+        )}
       </section>
     )
   }

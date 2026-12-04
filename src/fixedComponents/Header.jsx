@@ -16,6 +16,8 @@ const PAGE_LINKS_ENABLED = false
 // - currentPage: nome della pagina mostrata, usato per evidenziare la voce attiva
 // - onChangePage: funzione di App da chiamare quando si sceglie un'altra pagina
 // - searchKey: key del campo di ricerca, cambia quando va svuotato
+// - isKids: true in modalità bambini, dove la ricerca è nascosta
+// - onToggleKids: funzione di App che accende e spegne la modalità bambini
 // - onSearch: funzione di App da chiamare quando si conferma una ricerca
 class Header extends Component {
   handlePageClick = (e, page) => {
@@ -47,10 +49,16 @@ class Header extends Component {
                   </Nav.Link>
                 ))}
               </Nav>
-              <SearchForm key={this.props.searchKey} onSearch={this.props.onSearch} />
+              {/* OMDb non filtra per età: in modalità bambini la ricerca non c'è */}
+              {!this.props.isKids && <SearchForm key={this.props.searchKey} onSearch={this.props.onSearch} />}
               <div className="d-flex align-items-center">
-                {/* Per ora KIDS, notifiche e account sono finti: hanno solo l'hover */}
-                <ActionButton text="KIDS" />
+                <ActionButton
+                  text="KIDS"
+                  pressed={this.props.isKids}
+                  onClick={this.props.onToggleKids}
+                  className={this.props.isKids ? 'kids-toggle-on' : 'text-white text-decoration-none hover-dim'}
+                />
+                {/* Notifiche e account sono finti: hanno solo l'hover */}
                 <ActionButton icon="bi-bell-fill" label="Notifications" />
                 <ActionButton icon="bi-person-fill" label="Account" />
               </div>

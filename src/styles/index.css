@@ -257,3 +257,65 @@ main:focus {
   border-color: #fff;
   color: #fff;
 }
+
+/* Carosello: spazio ai lati per le frecce, sopra e sotto per l'ingrandimento */
+.movie-carousel .carousel-item {
+  padding: 0.75rem 3rem;
+}
+
+.carousel-space {
+  padding: 0.75rem calc(3rem - 6px);
+}
+
+.movie-carousel .carousel-control-prev,
+.movie-carousel .carousel-control-next {
+  width: 2.5rem;
+}
+
+/* Modalità bambini: blu notte, viola e giallo */
+body.kids-mode {
+  background-color: #1e1b5e;
+}
+
+.kids-mode .site-navbar,
+.kids-mode .modal-content {
+  background-color: #4b2a99;
+}
+
+.kids-mode .site-navbar {
+  --bs-navbar-color: rgba(255, 255, 255, 0.85);
+}
+
+.kids-mode .navbar-brand.brand,
+.kids-mode h1,
+.kids-mode h2,
+.kids-mode .comment-stars {
+  color: #ffd23f;
+}
+
+.kids-mode .modal-title {
+  color: #fff;
+}
+
+.kids-mode .movie-modal-header {
+  border-bottom-color: #ffd23f;
+}
+
+.kids-mode .list-group {
+  --bs-list-group-bg: transparent;
+}
+
+.kids-mode .poster,
+.kids-mode .card-skeleton {
+  border-radius: 1rem;
+}
+
+/* Bottone KIDS acceso */
+.btn.kids-toggle-on,
+.btn.kids-toggle-on:hover,
+.btn.kids-toggle-on:active {
+  background-color: #ffd23f;
+  color: #1e1b5e;
+  font-weight: 700;
+  text-decoration: none;
+}

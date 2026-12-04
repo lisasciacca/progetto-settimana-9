@@ -8,6 +8,7 @@ class App extends Component {
     page: 'TV Shows',
     query: '', // testo cercato: se è vuoto si vede la pagina normale
     searchKey: 0, // cambiandolo, il campo di ricerca si rimonta vuoto
+    isKids: false, // modalità bambini accesa o spenta
   }
 
   // Passata alla header come prop: la header la chiama al clic su una voce
@@ -21,6 +22,16 @@ class App extends Component {
     this.setState({ query })
   }
 
+  // La classe sul body cambia i colori di tutto il sito, modale compresa
+  componentDidUpdate() {
+    document.body.classList.toggle('kids-mode', this.state.isKids)
+  }
+
+  // Passando da una modalità all'altra la ricerca si chiude
+  toggleKids = () => {
+    this.setState((state) => ({ isKids: !state.isKids, query: '', searchKey: state.searchKey + 1 }))
+  }
+
   render() {
     return (
       <>
@@ -29,12 +40,14 @@ class App extends Component {
           Skip to content
         </a>
         <Header
-          currentPage={this.state.page}
+          currentPage={this.state.isKids ? '' : this.state.page}
+          isKids={this.state.isKids}
+          onToggleKids={this.toggleKids}
           searchKey={this.state.searchKey}
           onChangePage={this.changePage}
           onSearch={this.handleSearch}
         />
-        <Main page={this.state.page} query={this.state.query} />
+        <Main page={this.state.page} query={this.state.query} isKids={this.state.isKids} />
         <Footer />
       </>
     )

@@ -8,6 +8,12 @@ Questa repository contiene il codice sorgente di un **clone di Netflix** realizz
 
 ---
 
+<p align="center">
+
+**Italiano** | [English](README.en.md)
+
+</p>
+
 > 🟢 **Stato del progetto:** completato, versione **1.0.0**. Funzionalità richieste realizzate, con alcune aggiunte descritte in [Extra e dettagli](#-extra-e-dettagli).
 
 📄 **Documenti:** [Piano di lavoro](docs/piano-di-lavoro.md) · [Progetto del sito](docs/progetto-del-sito.md)
@@ -169,7 +175,8 @@ Altri comandi disponibili: `npm run build` (build di produzione), `npm run previ
 ├── index.html                 pagina HTML di partenza
 ├── package.json               dipendenze e comandi
 ├── vite.config.js             configurazione di Vite
-└── README.md                  documentazione del progetto
+├── README.md                  documentazione del progetto (italiano)
+└── README.en.md               documentazione del progetto (inglese)
 ```
 
 ---
@@ -284,8 +291,8 @@ Il progetto è stato sviluppato in modo **iterativo e incrementale**.
 
 ### 📄 Documenti del progetto
 
-- [📋 Piano di lavoro](docs/piano-di-lavoro.md): roadmap, criteri di accettazione e checklist.
-- [🏗️ Progetto del sito](docs/progetto-del-sito.md): architettura, componenti e scelte progettuali.
+- [Piano di lavoro](docs/piano-di-lavoro.md): roadmap, criteri di accettazione e checklist.
+- [Progetto del sito](docs/progetto-del-sito.md): architettura, componenti e scelte progettuali.
 
 ---
 

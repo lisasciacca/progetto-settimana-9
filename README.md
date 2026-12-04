@@ -14,10 +14,10 @@ Questa repository contiene il codice sorgente di un **clone di Netflix** realizz
 
 ## 📑 Indice
 
-- [Anteprime](#-anteprime)
+- [Anteprime](#%EF%B8%8F-anteprime)
 - [Funzionalità](#-funzionalità)
 - [Accessibilità](#-accessibilità)
-- [Tecnologie Utilizzate](#-tecnologie-utilizzate)
+- [Tecnologie Utilizzate](#%EF%B8%8F-tecnologie-utilizzate)
 - [Come Eseguire il Progetto Locale](#-come-eseguire-il-progetto-locale)
 - [Struttura del progetto](#-struttura-del-progetto)
 - [Extra e dettagli](#-extra-e-dettagli)

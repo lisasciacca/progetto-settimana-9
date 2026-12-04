@@ -30,8 +30,11 @@ class MovieGallery extends Component {
       if (!response.ok) throw new Error(`Errore HTTP ${response.status}`)
 
       const data = checkOmdb(await response.json())
-      // I film senza locandina hanno Poster uguale a 'N/A': li scartiamo
-      const movies = data.Search.filter((movie) => movie.Poster !== 'N/A').slice(0, 6)
+      // I film senza locandina hanno Poster uguale a 'N/A': li scartiamo.
+      // I primi 6 rimasti vengono poi ordinati per anno, dal più vecchio
+      const movies = data.Search.filter((movie) => movie.Poster !== 'N/A')
+        .slice(0, 6)
+        .sort((a, b) => a.Year.localeCompare(b.Year))
 
       this.setState({ movies })
     } catch (error) {

@@ -4,6 +4,8 @@ Questa repository contiene il codice sorgente di un **clone di Netflix** realizz
 
 ![React](https://img.shields.io/badge/React-19.3.1-61DAFB?style=flat-square&logo=react&logoColor=black) ![Vite](https://img.shields.io/badge/Vite-8.4.1-646CFF?style=flat-square&logo=vite&logoColor=white) ![React Bootstrap](https://img.shields.io/badge/React_Bootstrap-2.10.10-41E0FD?style=flat-square&logo=reactbootstrap&logoColor=black) ![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3.9-7952B3?style=flat-square&logo=bootstrap&logoColor=white) ![Bootstrap Icons](https://img.shields.io/badge/Bootstrap_Icons-1.13.1-7952B3?style=flat-square&logo=bootstrap&logoColor=white) ![OMDb API](https://img.shields.io/badge/OMDb-API-F5C518?style=flat-square) ![Strive API](https://img.shields.io/badge/Strive-Comments_API-E50914?style=flat-square)
 
+![Home con la navbar e le righe di film](https://raw.githubusercontent.com/lisasciacca/progetto-settimana-9/main/docs/img/home-desktop.png)
+
 ---
 
 > 🟢 **Stato del progetto:** completato, versione **1.0.0**. Funzionalità richieste realizzate, con alcune aggiunte descritte in [Extra e dettagli](#-extra-e-dettagli).
@@ -26,13 +28,11 @@ Questa repository contiene il codice sorgente di un **clone di Netflix** realizz
 
 ## 🖼️ Anteprime
 
-| Home | Ricerca |
+| Ricerca | Modale del film |
 | :---: | :---: |
-| ![Home con la navbar e le righe di film](https://raw.githubusercontent.com/lisasciacca/progetto-settimana-9/main/docs/img/home-desktop.png) | ![Risultati della ricerca di un titolo](https://raw.githubusercontent.com/lisasciacca/progetto-settimana-9/main/docs/img/ricerca-desktop.png) |
-| **Modale del film** | **Modalità bambini** |
-| ![Modale con locandina, anno e recensioni di un film](https://raw.githubusercontent.com/lisasciacca/progetto-settimana-9/main/docs/img/modale-desktop.png) | ![Modalità bambini con il carosello di Toy Story](https://raw.githubusercontent.com/lisasciacca/progetto-settimana-9/main/docs/img/kids-desktop.png) |
-| **Mobile** | |
-| ![Home su schermo di telefono con due locandine per riga](https://raw.githubusercontent.com/lisasciacca/progetto-settimana-9/main/docs/img/home-mobile.png) | |
+| ![Risultati della ricerca di un titolo](https://raw.githubusercontent.com/lisasciacca/progetto-settimana-9/main/docs/img/ricerca-desktop.png) | ![Modale con locandina, anno e recensioni di un film](https://raw.githubusercontent.com/lisasciacca/progetto-settimana-9/main/docs/img/modale-desktop.png) |
+| **Modalità bambini** | **Mobile** |
+| ![Modalità bambini con il carosello di Toy Story](https://raw.githubusercontent.com/lisasciacca/progetto-settimana-9/main/docs/img/kids-desktop.png) | ![Home su schermo di telefono con due locandine per riga](https://raw.githubusercontent.com/lisasciacca/progetto-settimana-9/main/docs/img/home-mobile.png) |
 
 ---
 

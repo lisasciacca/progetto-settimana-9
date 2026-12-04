@@ -2,7 +2,7 @@
 
 **Architettura, componenti e scelte progettuali**
 
-Stato: progettazione conclusa. Il prossimo passo è la versione minima funzionante.
+Stato: funzionalità richieste realizzate, in fase di rifinitura.
 
 Documento collegato: `piano-di-lavoro.md` (roadmap, criteri di accettazione e checklist).
 
@@ -38,6 +38,7 @@ src/
 │   ├── Page
 │   ├── MovieGallery
 │   ├── MovieCard
+│   ├── Poster
 │   ├── MovieModal
 │   ├── CommentArea
 │   ├── CommentList
@@ -62,6 +63,7 @@ App
 │   │   └── ActionButton × 2
 │   └── MovieGallery × 3        una section per saga
 │       └── MovieCard × 6
+│           ├── Poster
 │           └── MovieModal      recensioni (sezione 10)
 └── Footer
     ├── ActionButton × 4        icone social
@@ -91,6 +93,7 @@ App
 | Pagina attiva | `App` | Si sceglie in `Header` e si mostra in `Main` |
 | Ricerca confermata | `App` | Nasce nella header e cambia il contenuto del main |
 | Testo in digitazione | `SearchForm` | Interessa solo il campo, fino all'invio |
+| Ricerche recenti | `SearchForm`, salvate nel `localStorage` | Restano anche dopo aver ricaricato la pagina |
 | Film, caricamento, errore | `MovieGallery` | Ogni galleria è indipendente dalle altre |
 
 `Header` e `Main` non comunicano direttamente. Lo stato sta nel genitore comune: verso il basso scendono i dati come prop, verso l'alto salgono le richieste tramite funzioni ricevute come prop. È lo schema usato nella soluzione del docente; la teoria (*lifting state up*) è prevista nella prossima lezione.
@@ -98,13 +101,13 @@ App
 ## 5. Componenti
 
 ### App
-Coordina la pagina: conserva pagina attiva e ricerca. Il cambio di pagina azzera la ricerca.
+Coordina la pagina: conserva pagina attiva e ricerca. Il cambio di pagina, oggi disattivato, azzera la ricerca e svuota il campo.
 
 ### Header
-Contiene la navbar. Le voci (Home, TV Shows, Movies, Recently Added, My List) nascono da un elenco, così aggiungerne una non richiede nuova struttura. La navbar resta dentro `Header` per tenere insieme tutto ciò che sta in cima al sito.
+Contiene la navbar. Le voci (Home, TV Shows, Movies, Recently Added, My List) nascono da un elenco, così aggiungerne una non richiede nuova struttura. La navbar resta dentro `Header` per tenere insieme tutto ciò che sta in cima al sito. Il cambio di pagina è realizzato ma disattivato con un'unica costante: le voci hanno solo l'hover.
 
 ### SearchForm
-Campo di ricerca con input controllato. Con l'invio comunica il testo verso l'alto. Un invio a campo vuoto riporta alle gallerie.
+Campo di ricerca con input controllato e una lente decorativa. Con l'invio comunica il testo verso l'alto; un invio a campo vuoto riporta alle gallerie. Conserva le ultime 5 ricerche, senza doppioni, e le propone sotto il campo: si possono ripetere, chiudere con Esc e cancellare.
 
 ### ActionButton
 Unico componente per i pulsanti del sito. Le prop definiscono testo, icona, nome accessibile, variante, classi e azione al clic. Senza azione il pulsante reagisce al mouse ma non fa nulla: per attivarlo in futuro basta passargliela.
@@ -115,7 +118,7 @@ Decide cosa mostrare:
 | Situazione | Contenuto |
 |---|---|
 | Pagina "TV Shows", nessuna ricerca | Barra e 3 gallerie: Pirates of the Caribbean, Step Up, Fast & Furious |
-| Altra pagina, nessuna ricerca | Solo la barra con il titolo |
+| Altra pagina, nessuna ricerca (oggi non raggiungibile) | Solo la barra con il titolo |
 | Ricerca attiva | Barra e galleria dei risultati |
 
 ### Page
@@ -131,13 +134,16 @@ Barra con il titolo della pagina (`h1`, ricevuto come prop), il menu "Genres" e 
 | Fast & Furious | `Furious` |
 
 - Carica i film al montaggio del componente, richiedendo solo contenuti di tipo `movie`.
-- Scarta i risultati senza locandina e ne mostra al massimo 6.
-- Gestisce tre situazioni: caricamento, errore, dati.
+- Scarta i risultati senza locandina, ne mostra al massimo 6 e li ordina per anno, dal più vecchio.
+- Gestisce tre situazioni: caricamento (sagome delle card con spinner), errore (messaggio in inglese), dati.
 - Annulla la richiesta se il componente viene rimosso.
 - Ogni titolo diverso crea una nuova galleria, che esegue una nuova richiesta.
 
 ### MovieCard
-Mostra la locandina di un film. È un vero pulsante, quindi raggiungibile da tastiera e pronto ad aprire la modale. Il titolo del film è il testo alternativo dell'immagine.
+Mostra la locandina di un film. È un vero pulsante, quindi raggiungibile da tastiera, e apre la modale. Il titolo del film è il testo alternativo dell'immagine.
+
+### Poster
+Mostra l'immagine della locandina, nella card e nella modale. Se l'indirizzo fornito da OMDb non funziona, la sostituisce con un riquadro con il titolo.
 
 ### Footer
 Icone social, quattro colonne di link, "Service Code" e copyright con anno aggiornato automaticamente. Segue lo schema della header: elenchi di dati e pulsanti riutilizzati.
@@ -166,7 +172,7 @@ I test usano l'ambiente `Netflix`, con la chiave conservata nella variabile `omd
 | Ricerca `Furious`, solo film | `totalResults` 188; i primi 6 risultati appartengono alla saga e hanno la locandina |
 | Ricerca `Pirates of the Caribbean`, senza filtro sul tipo | `totalResults` 33; primi 5 film della saga, al sesto posto un videogioco: serve `type` = `movie` |
 | Ricerca `Step Up`, senza filtro sul tipo | `totalResults` 51; i primi 6 risultati sono film della saga con locandina |
-| Commenti: lettura, invio ed eliminazione | Non provati su Postman: da verificare con la modale |
+| Commenti: lettura, invio ed eliminazione | Non provati su Postman: lettura e invio verificati dall'applicazione, eliminazione da verificare |
 
 ![Postman: ricerca "Harry Potter" su OMDb, con risposta 200 e array Search](img/postman-omdb-harry-potter.png)
 
@@ -177,7 +183,7 @@ Una ricerca senza risultati restituisce comunque status 200: oltre allo status v
 | Funzionanti | Finti, con effetto hover |
 |---|---|
 | Logo (ritorno alla pagina principale) | KIDS, notifiche, account |
-| Voci di pagina nella header (aggiunta extra) | Menu "Genres" e icone di vista |
+| Ricerche recenti (aggiunta extra) | Voci di pagina nella header, menu "Genres" e icone di vista |
 | Ricerca | Icone social |
 | Gallerie | Link del footer |
 | Modale delle recensioni | "Service Code" |
@@ -195,14 +201,14 @@ Gli elementi finti reagiscono al mouse ma non portano a nulla. L'hover esteso a 
 - Le locandine si ingrandiscono al passaggio del mouse e con il focus da tastiera.
 - Con la preferenza di movimento ridotto la transizione è disattivata.
 - Pulsanti con sole icone, menu e campi hanno un nome comprensibile.
-- Il caricamento è annunciato dagli screen reader.
+- Caricamenti, errori e conferme sono annunciati dagli screen reader.
 - Il bordo di focus resta visibile.
 
 ## 9. Scelte e alternative
 
 | Scelta | Alternativa scartata | Motivo |
 |---|---|---|
-| Pagine gestite con lo stato | React Router | Non ancora visto; ricaricando si torna a "TV Shows" |
+| Pagine gestite con lo stato (oggi disattivate) | React Router | Non ancora visto; ricaricando si torna a "TV Shows" |
 | Menu "Genres" con il select di React Bootstrap | Componente Dropdown | Il select è già stato affrontato nel corso |
 | Query string con `URLSearchParams` | Composizione manuale | È nel corso e nella soluzione del docente |
 | Un solo `ActionButton` | Un componente per ogni pulsante | Meno duplicazioni |
@@ -213,9 +219,10 @@ Gli elementi finti reagiscono al mouse ma non portano a nulla. L'hover esteso a 
 ```
 MovieCard                 stato: modale aperta o chiusa
 └── MovieModal            locandina, titolo e anno
+    ├── Poster
     └── CommentArea       stato: recensioni, caricamento, errore
         ├── CommentList
-        │   └── SingleComment    voto, testo, "Elimina"
+        │   └── SingleComment    voto, testo, "Delete"
         └── AddComment    stato: testo, voto, esito dell'invio
 ```
 
@@ -224,14 +231,15 @@ MovieCard                 stato: modale aperta o chiusa
 | Clic su una locandina | `MovieCard` | Si apre la modale |
 | Apertura | `CommentArea` | Carica le recensioni tramite `imdbID` |
 | Invio | `AddComment` | Salva la recensione e avvisa `CommentArea`, che ricarica la lista |
-| "Elimina" | `SingleComment` avvisa `CommentArea` | La recensione viene rimossa |
+| "Delete" | `SingleComment` elimina e avvisa `CommentArea` | L'elenco si ricarica, compare la conferma e il focus passa al titolo delle recensioni |
 | Chiusura o Esc | `MovieModal` | La modale si chiude |
 
 - **Stato di apertura in `MovieCard`:** serve solo alla singola card, quindi non occorre portarlo più in alto.
 - **Layout:** locandina a sinistra e recensioni a destra su desktop, tutto in colonna su telefono.
 - **Stile:** tema scuro con accenti rosso Netflix.
 - **Voto:** scelta da 1 a 5 in un menu, mostrata nella lista con stelline accompagnate da un testo accessibile.
-- **Stati:** caricamento, errore, nessuna recensione e conferma di invio.
+- **Stati:** caricamento, errore, nessuna recensione, conferma di invio e di eliminazione. Le conferme compaiono sotto la locandina.
+- **Scorrimento:** la modale resta dentro lo schermo; le barre di scorrimento sono nascoste.
 
 ## 11. Incrementi di sviluppo
 
@@ -281,8 +289,8 @@ Caricamento recensioni
               │     ├── testo vuoto ──► indicazione di cosa correggere
               │     └── valido ───────► conferma annunciata, elenco aggiornato
               │
-              └── "Elimina" ──► recensione rimossa, esito annunciato,
-                                focus su un elemento ancora presente
+              └── "Delete" ───► recensione rimossa, esito annunciato,
+                                focus sul titolo delle recensioni
 ```
 
 ### Chiusura

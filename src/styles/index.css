@@ -18,3 +18,18 @@ body {
 .hover-dim:hover {
   opacity: 0.7;
 }
+
+/* Locandine */
+.movie-card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.movie-card img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}

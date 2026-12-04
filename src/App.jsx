@@ -1,7 +1,6 @@
 import { Component } from 'react'
-import Container from 'react-bootstrap/Container'
-import Page from './components/Page.jsx'
 import Header from './fixedComponents/Header.jsx'
+import Main from './fixedComponents/Main.jsx'
 
 class App extends Component {
   state = {
@@ -17,9 +16,7 @@ class App extends Component {
     return (
       <>
         <Header currentPage={this.state.page} onChangePage={this.changePage} />
-        <Container as="main" fluid className="p-4">
-          <Page title={this.state.page} />
-        </Container>
+        <Main page={this.state.page} />
       </>
     )
   }

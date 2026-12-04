@@ -10,10 +10,13 @@ Questa repository contiene il codice sorgente di un **clone di Netflix** realizz
 
 > 🟢 **Stato del progetto:** completato, versione **1.0.0**. Funzionalità richieste realizzate, con alcune aggiunte descritte in [Extra e dettagli](#-extra-e-dettagli).
 
+📄 **Documenti:** [Piano di lavoro](docs/piano-di-lavoro.md) · [Progetto del sito](docs/progetto-del-sito.md)
+
 ## 📑 Indice
 
 - [Anteprime](#-anteprime)
 - [Funzionalità](#-funzionalità)
+- [Accessibilità](#-accessibilità)
 - [Tecnologie Utilizzate](#-tecnologie-utilizzate)
 - [Come Eseguire il Progetto Locale](#-come-eseguire-il-progetto-locale)
 - [Struttura del progetto](#-struttura-del-progetto)
@@ -22,6 +25,7 @@ Questa repository contiene il codice sorgente di un **clone di Netflix** realizz
 - [FAQ](#-faq)
 - [Risoluzione dei problemi](#-risoluzione-dei-problemi)
 - [Aggiornamenti](#-aggiornamenti)
+- [Metodo di lavoro](#%EF%B8%8F-metodo-di-lavoro)
 - [Realizzato da](#-realizzato-da)
 
 ---
@@ -51,8 +55,33 @@ Questa repository contiene il codice sorgente di un **clone di Netflix** realizz
 - **Footer**: icone social, link in colonne, "Service Code" e copyright con l'anno corrente; icone, link e bottone sono senza azione.
 - **Layout responsive**: 2, 3 o 6 locandine per riga su telefono, tablet e desktop; in modalità bambini 2 o 4.
 - **Animazione delle card**: la locandina si ingrandisce al passaggio del mouse e con il focus da tastiera.
-- **Accessibilità**: titoli come testo alternativo delle locandine, etichetta del campo di ricerca, link **Skip to content** per saltare la navbar, voce "TV Shows" indicata come pagina attiva con `aria-current`, caricamento (inizio e fine) ed errori annunciati agli screen reader, conferma e spostamento del focus dopo l'eliminazione di una recensione, campo della recensione segnato come non valido quando manca il testo, voto leggibile anche come testo, nomi per i bottoni con la sola icona, testi secondari più contrastati, meno movimento per chi lo richiede.
+- **Accessibilità**: il sito si usa anche da tastiera e con tecnologie assistive; i dettagli sono nella sezione [Accessibilità](#-accessibilità).
 - **SEO di base**: descrizione della pagina, titolo, favicon e `robots.txt`.
+
+---
+
+## 🫶 Accessibilità
+
+- **Tastiera**: link **Skip to content** per saltare la navbar, tutti i controlli raggiungibili con Tab, tasti freccia tra locandine, righe, carosello e ricerche recenti, Esc per chiudere modale e ricerche recenti, focus visibile.
+- **Screen reader**: elementi semantici, titoli come testo alternativo delle locandine, etichette dei campi, nomi per i bottoni con la sola icona, voce "TV Shows" indicata come pagina attiva con `aria-current`, caricamenti, errori e conferme annunciati.
+- **Gestione del focus**: chiudendo la modale si torna alla locandina; dopo l'eliminazione di una recensione il focus passa al titolo "Reviews".
+- **Moduli**: il campo della recensione è segnato come non valido e collegato al messaggio quando manca il testo.
+- **Vista e movimento**: testi secondari più contrastati, voto leggibile anche come testo, meno animazioni per chi lo richiede.
+
+### Verifiche
+
+Oltre alle prove manuali da tastiera, è stato eseguito un audit con **Lighthouse** sulla build di anteprima:
+
+| Prova | Accessibilità |
+| :--- | :---: |
+| Home, desktop | 100 |
+| Home, mobile | 100 |
+| Modale del film (Snapshot) | 28 controlli superati su 28 |
+
+### Limiti
+
+- I controlli automatici coprono solo una parte dei problemi possibili; non sono documentate prove con screen reader o con axe.
+- Bottoni e link senza azione si raggiungono con Tab ma non fanno nulla.
 
 ---
 
@@ -240,6 +269,23 @@ L'immagine indicata da OMDb non è più disponibile. Il film si può aprire come
 | └─ **ver. 0.8.1** | Dimensioni delle card per bambini ed effetto hover non tagliato |
 | **ver. 0.9.0** | **Tastiera:** frecce tra locandine, righe, carosello e ricerche recenti |
 | **ver. 1.0.0** | **Versione finale:** README con anteprime e documenti aggiornati |
+
+---
+
+## 🗂️ Metodo di lavoro
+
+Il progetto è stato sviluppato in modo **iterativo e incrementale**.
+
+- **Prima la progettazione**: analisi della traccia, scelta di componenti e saghe, prove di OMDb con Postman.
+- **Piccoli incrementi**: prima le richieste della traccia, poi rifiniture ed extra.
+- **Tecniche del corso**: class component, stato e prop; le eccezioni sono state valutate prima di adottarle.
+- **Git**: lavoro su `main`, commit convenzionali in inglese (tranne quello del boilerplate) e un tag per ogni tappa fino alla `1.0.0`.
+- **Verifiche**: build, lint, prove nel browser e audit Lighthouse.
+
+### 📄 Documenti del progetto
+
+- [📋 Piano di lavoro](docs/piano-di-lavoro.md): roadmap, criteri di accettazione e checklist.
+- [🏗️ Progetto del sito](docs/progetto-del-sito.md): architettura, componenti e scelte progettuali.
 
 ---
 

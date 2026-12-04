@@ -34,6 +34,7 @@ Questa repository contiene il codice sorgente di un **clone di Netflix** realizz
 - **Recensioni**: lettura all'apertura della modale, invio con testo e voto da 1 a 5, eliminazione; dopo ogni modifica l'elenco si ricarica.
 - **Modalità bambini**: il bottone **KIDS** cambia colori, nasconde la ricerca e mostra le righe di Toy Story, Shrek e Kung Fu Panda; premendolo di nuovo si torna alla vista normale.
 - **Carosello per bambini**: ogni riga tiene fino a 6 film e ne mostra 4 alla volta; con le frecce ai lati si scorre in un giro senza fine.
+- **Navigazione con le frecce**: da una locandina **← →** passano alla precedente o alla successiva e **↑ ↓** alla riga sopra o sotto; nel carosello **← →** fanno anche scorrere le schermate; nelle ricerche recenti **↑ ↓** scorrono l'elenco.
 - **Footer**: icone social, link in colonne, "Service Code" e copyright con l'anno corrente; icone, link e bottone sono senza azione.
 - **Layout responsive**: 2, 3 o 6 locandine per riga su telefono, tablet e desktop; in modalità bambini 2 o 4.
 - **Animazione delle card**: la locandina si ingrandisce al passaggio del mouse e con il focus da tastiera.
@@ -152,6 +153,7 @@ Aggiunte oltre la traccia, con il motivo della scelta. **Nel piano** indica ciò
 - **Modale senza barre di scorrimento visibili** (in corso d'opera): aspetto più pulito; il contenuto si scorre comunque con rotella, tocco o tastiera. Gestito da css.
 - **Messaggi di errore in inglese** (cambiati in corso d'opera): il piano li prevedeva in italiano, poi si è scelta la coerenza con l'interfaccia. Gestito da js.
 - **Skip to content** (in corso d'opera): da tastiera si arriva ai film senza attraversare tutta la navbar. Gestito da html e css.
+- **Navigazione con le frecce** (in corso d'opera): sfogliare le locandine da tastiera è più rapido che premere Tab per ogni card; Tab continua a funzionare. Gestito da js e css.
 - **SEO di base** (in corso d'opera): descrizione, titolo più chiaro, favicon e `robots.txt`. Gestito da html.
 
 ---
@@ -182,7 +184,10 @@ Nel `localStorage` del browser: restano dopo aver ricaricato la pagina, ma solo 
 I risultati di OMDb non sono filtrati per età, quindi vengono proposte solo le saghe scelte.
 
 **Come si scorre il carosello?**
-Con le frecce ai lati di ogni riga, con un clic oppure raggiungendole con Tab e premendo Invio. Arrivati in fondo si ricomincia.
+Con le frecce ai lati di ogni riga, con un clic oppure raggiungendole con Tab e premendo Invio. Da tastiera si usano anche i tasti **← →**. Arrivati in fondo si ricomincia.
+
+**Come ci si muove con la tastiera?**
+Con **Tab** si passa da un elemento all'altro. Una volta su una locandina, i tasti freccia spostano il focus tra film e righe; **Invio** apre la modale ed **Esc** la chiude.
 
 **La ricerca parte mentre si scrive?**
 No, si conferma con Invio: parte così una sola richiesta a OMDb per ricerca.

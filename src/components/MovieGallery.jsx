@@ -16,6 +16,9 @@ const errorMessage = (error) => {
   return 'Unable to load movies. Reload the page in a moment.'
 }
 
+// Quante locandine mostra una riga: serve anche per le sagome del caricamento
+const CARDS_PER_ROW = 6
+
 // Una riga di film: al montaggio li scarica da OMDb e mostra fino a 6 locandine.
 // Prop:
 // - title: titolo della riga
@@ -47,7 +50,7 @@ class MovieGallery extends Component {
       // I film senza locandina hanno Poster uguale a 'N/A': li scartiamo.
       // I primi 6 rimasti vengono poi ordinati per anno, dal più vecchio
       const movies = data.Search.filter((movie) => movie.Poster !== 'N/A')
-        .slice(0, 6)
+        .slice(0, CARDS_PER_ROW)
         .sort((a, b) => a.Year.localeCompare(b.Year))
 
       this.setState({ movies, isLoading: false })
@@ -65,12 +68,11 @@ class MovieGallery extends Component {
       <section className="mb-4">
         <h2 className="h5">{this.props.title}</h2>
 
+        {/* Un solo annuncio per riga agli screen reader, invece di uno per sagoma */}
         {this.state.isLoading && (
-          <div className="text-center py-4">
-            <Spinner animation="border" variant="danger" role="status">
-              <span className="visually-hidden">Loading {this.props.title}</span>
-            </Spinner>
-          </div>
+          <p className="visually-hidden" role="status">
+            Loading {this.props.title}
+          </p>
         )}
 
         {/* L'errore resta dentro la sua riga: le altre gallerie continuano a funzionare */}
@@ -81,6 +83,15 @@ class MovieGallery extends Component {
         )}
 
         <Row xs={2} md={3} lg={6} className="g-2">
+          {/* Durante il caricamento le sagome occupano il posto delle locandine */}
+          {this.state.isLoading &&
+            Array.from({ length: CARDS_PER_ROW }, (_, index) => (
+              <Col key={index} aria-hidden="true">
+                <div className="card-skeleton">
+                  <Spinner animation="border" variant="light" />
+                </div>
+              </Col>
+            ))}
           {this.state.movies.map((movie) => (
             <Col key={movie.imdbID}>
               <MovieCard movie={movie} />

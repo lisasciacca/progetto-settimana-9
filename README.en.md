@@ -8,11 +8,11 @@ This repository contains the source code of a **Netflix clone** built in React a
 
 ---
 
-<p align="center">
+<div align="center">
 
 [Italiano](README.md) | **English**
 
-</p>
+</div>
 
 > 🟢 **Project status:** completed, version **1.0.0**. All required features are implemented, with some additions described in [Extras and Details](#-extras-and-details).
 

@@ -8,11 +8,11 @@ Questa repository contiene il codice sorgente di un **clone di Netflix** realizz
 
 ---
 
-<p align="center">
+<div align="center">
 
 **Italiano** | [English](README.en.md)
 
-</p>
+</div>
 
 > 🟢 **Stato del progetto:** completato, versione **1.0.0**. Funzionalità richieste realizzate, con alcune aggiunte descritte in [Extra e dettagli](#-extra-e-dettagli).
 

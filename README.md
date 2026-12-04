@@ -2,22 +2,36 @@
 
 Questa repository contiene il codice sorgente di un **clone di Netflix** realizzato in React come progetto settimanale per il corso di sviluppo web di Epicode. L'obiettivo è mostrare gallerie di film tramite l'API di OMDb, con ricerca e recensioni.
 
-![React](https://img.shields.io/badge/React-19.3.1-61DAFB?style=flat-square&logo=react&logoColor=black) ![Vite](https://img.shields.io/badge/Vite-8.4.1-646CFF?style=flat-square&logo=vite&logoColor=white) ![React Bootstrap](https://img.shields.io/badge/React_Bootstrap-2.10.10-41E0FD?style=flat-square&logo=reactbootstrap&logoColor=black) ![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3.9-7952B3?style=flat-square&logo=bootstrap&logoColor=white) ![Bootstrap Icons](https://img.shields.io/badge/Bootstrap_Icons-1.13.1-7952B3?style=flat-square&logo=bootstrap&logoColor=white)
+![React](https://img.shields.io/badge/React-19.3.1-61DAFB?style=flat-square&logo=react&logoColor=black) ![Vite](https://img.shields.io/badge/Vite-8.4.1-646CFF?style=flat-square&logo=vite&logoColor=white) ![React Bootstrap](https://img.shields.io/badge/React_Bootstrap-2.10.10-41E0FD?style=flat-square&logo=reactbootstrap&logoColor=black) ![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3.9-7952B3?style=flat-square&logo=bootstrap&logoColor=white) ![Bootstrap Icons](https://img.shields.io/badge/Bootstrap_Icons-1.13.1-7952B3?style=flat-square&logo=bootstrap&logoColor=white) ![OMDb API](https://img.shields.io/badge/OMDb-API-F5C518?style=flat-square)
 
 ---
 
-> 🟡 **Stato del progetto:** setup completato, funzionalità in sviluppo. Questo file viene aggiornato a mano a mano che il progetto viene realizzato.
+> 🟡 **Stato del progetto:** header, gallerie e ricerca realizzate; modale con le recensioni e footer in sviluppo. Questo file viene aggiornato a mano a mano che il progetto viene realizzato.
 
 ## 📑 Indice
 
+- [Funzionalità](#-funzionalità)
 - [Tecnologie Utilizzate](#-tecnologie-utilizzate)
 - [Come Eseguire il Progetto Locale](#-come-eseguire-il-progetto-locale)
 - [Struttura del progetto](#-struttura-del-progetto)
+- [Extra e dettagli](#-extra-e-dettagli)
 - [Convenzioni di codice](#-convenzioni-di-codice)
 - [FAQ](#-faq)
 - [Risoluzione dei problemi](#-risoluzione-dei-problemi)
 - [Aggiornamenti](#-aggiornamenti)
 - [Realizzato da](#-realizzato-da)
+
+---
+
+## ✨ Funzionalità
+
+- **Header**: logo che riporta alla pagina principale, voci di pagina, campo di ricerca e bottoni KIDS, notifiche e account (per ora senza azione).
+- **Gallerie per saga**: tre righe (Pirates of the Caribbean, Step Up, Fast & Furious), ognuna con la propria `fetch` a OMDb al montaggio, annullata con `AbortController` allo smontaggio.
+- **Caricamento ed errori**: ogni riga mostra il proprio stato di caricamento e, se qualcosa va storto, un messaggio, senza bloccare le altre.
+- **Ricerca per titolo**: confermando con Invio i risultati prendono il posto delle righe; con il campo vuoto le righe tornano.
+- **Layout responsive**: 2, 3 o 6 locandine per riga su telefono, tablet e desktop.
+- **Animazione delle card**: la locandina si ingrandisce al passaggio del mouse e con il focus da tastiera.
+- **Accessibilità**: titoli come testo alternativo delle locandine, etichetta del campo di ricerca, pagina attiva indicata con `aria-current`, stati di caricamento ed errori annunciati agli screen reader, meno movimento per chi lo richiede.
 
 ---
 
@@ -29,6 +43,8 @@ Questa repository contiene il codice sorgente di un **clone di Netflix** realizz
 - **Bootstrap 5.3.9**: foglio di stile, griglia e classi di utilità.
 - **Bootstrap Icons 1.13.1**: icone, collegate da CDN in `index.html`.
 - **oxlint**: controllo del codice, incluso nel template di Vite.
+- **OMDb API**: fonte dei dati e delle locandine dei film.
+- **localStorage**: salvataggio delle ricerche recenti nel browser.
 
 ---
 
@@ -74,7 +90,14 @@ Altri comandi disponibili: `npm run build` (build di produzione), `npm run previ
 │   └── progetto-del-sito.md   architettura e scelte di progettazione
 ├── src/
 │   ├── components/            componenti riutilizzabili e di contenuto
+│   │   ├── ActionButton.jsx   bottone con testo o icona
+│   │   ├── MovieCard.jsx      locandina di un film
+│   │   ├── MovieGallery.jsx   riga di film con fetch, caricamento ed errori
+│   │   ├── Page.jsx           titolo della pagina
+│   │   └── SearchForm.jsx     ricerca e ricerche recenti
 │   ├── fixedComponents/       struttura fissa del sito
+│   │   ├── Header.jsx         intestazione con navbar
+│   │   └── Main.jsx           contenuto principale e gallerie
 │   ├── styles/
 │   │   └── index.css          stile globale
 │   ├── App.jsx                componente principale
@@ -86,6 +109,23 @@ Altri comandi disponibili: `npm run build` (build di produzione), `npm run previ
 ├── vite.config.js             configurazione di Vite
 └── README.md                  documentazione del progetto
 ```
+
+---
+
+## 💿 Extra e dettagli
+
+Aggiunte oltre la traccia, con il motivo della scelta. **Nel piano** indica ciò che era già previsto in progettazione; **in corso d'opera** ciò che è venuto in mente durante lo sviluppo.
+
+- **Navigazione tra le pagine** (nel piano): ogni voce della header apre una pagina con il proprio titolo, riusando lo stesso componente `Page`; la funzione per cambiare pagina è passata come prop. Gestito da js.
+- **Hover sulle voci senza azione** (nel piano): il sito risponde al mouse anche dove non c'è ancora una funzione. Gestito da css.
+- **Sagome delle card con spinner** (in corso d'opera): occupano lo spazio delle locandine, così la pagina non salta e il caricamento è evidente. Gestito da js e css.
+- **Film ordinati per anno** (in corso d'opera): in ogni riga si parte dal film uscito per primo, così la saga si legge in ordine di uscita. Gestito da js.
+- **Spazio di 12px tra le card** (in corso d'opera): le locandine risultano meglio separate. Gestito da css.
+- **Ombra chiara sulle card** (in corso d'opera): sulle locandine scure l'effetto hover non si notava sullo sfondo nero. Gestito da css.
+- **Lente nel campo di ricerca** (in corso d'opera): il campo si riconosce subito; è solo decorativa. Gestito da html e css.
+- **Ricerche recenti** (in corso d'opera): le ultime 5 ricerche si possono ripetere senza riscriverle, e l'elenco si può svuotare o chiudere con Esc. Gestito da js e css.
+- **Campo e cronologia allineati** (in corso d'opera): stessa larghezza e un piccolo distacco, per leggerli come un unico elemento ordinato. Gestito da css.
+- **Messaggi di errore in inglese** (cambiati in corso d'opera): il piano li prevedeva in italiano, poi si è scelta la coerenza con l'interfaccia. Gestito da js.
 
 ---
 
@@ -108,6 +148,12 @@ Contiene chiave e token personali, quindi è escluso tramite `.gitignore`. Il mo
 **Perché le variabili iniziano con `VITE_`?**
 Vite rende disponibili al codice dell'applicazione solo le variabili d'ambiente con questo prefisso.
 
+**Dove vengono salvate le ricerche recenti?**
+Nel `localStorage` del browser: restano dopo aver ricaricato la pagina, ma solo su quel browser. Si cancellano con **Clear history**.
+
+**La ricerca parte mentre si scrive?**
+No, si conferma con Invio: parte così una sola richiesta a OMDb per ricerca.
+
 ---
 
 ## 🔧 Risoluzione dei problemi
@@ -117,6 +163,7 @@ Vite rende disponibili al codice dell'applicazione solo le variabili d'ambiente 
 | `npm run dev` segnala una versione di Node non supportata | Aggiornare Node.js alla 20.19 o successiva (nella linea 22, almeno 22.12) |
 | Il comando `vite` non viene riconosciuto | Eseguire `npm install` nella cartella del progetto |
 | Le modifiche al file `.env` non hanno effetto | Fermare e riavviare `npm run dev` |
+| Compare "OMDb denied access" | Controllare `VITE_OMDB_KEY` in `.env` e riavviare `npm run dev` |
 
 ---
 

@@ -9,11 +9,11 @@ import MovieCard from './MovieCard.jsx'
 // Traduce l'errore in un messaggio che spiega il problema e cosa fare
 const errorMessage = (error) => {
   // fetch lancia un TypeError quando la richiesta non parte, per esempio senza rete
-  if (error.name === 'TypeError') return 'Connessione non riuscita. Controlla la rete e ricarica la pagina.'
-  if (error.message === 'HTTP 401') return 'Accesso a OMDb rifiutato. Controlla la chiave nel file .env.'
-  if (error.message === 'Movie not found!') return 'Nessun film trovato. Prova con un altro titolo.'
-  if (error.message === 'Too many results.') return 'Troppi risultati. Scrivi un titolo più preciso.'
-  return 'Impossibile caricare i film. Ricarica la pagina tra poco.'
+  if (error.name === 'TypeError') return 'Connection failed. Check your network and reload the page.'
+  if (error.message === 'HTTP 401') return 'OMDb denied access. Check the API key in the .env file.'
+  if (error.message === 'Movie not found!') return 'No movies found. Try another title.'
+  if (error.message === 'Too many results.') return 'Too many results. Type a more specific title.'
+  return 'Unable to load movies. Reload the page in a moment.'
 }
 
 // Una riga di film: al montaggio li scarica da OMDb e mostra fino a 6 locandine.
@@ -68,7 +68,7 @@ class MovieGallery extends Component {
         {this.state.isLoading && (
           <div className="text-center py-4">
             <Spinner animation="border" variant="danger" role="status">
-              <span className="visually-hidden">Caricamento di {this.props.title}</span>
+              <span className="visually-hidden">Loading {this.props.title}</span>
             </Spinner>
           </div>
         )}

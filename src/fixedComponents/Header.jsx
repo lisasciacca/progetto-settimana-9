@@ -8,6 +8,11 @@ import SearchForm from '../components/SearchForm.jsx'
 const PAGES = ['Home', 'TV Shows', 'Movies', 'Recently Added', 'My List']
 
 class Header extends Component {
+  handlePageClick = (e, page) => {
+    e.preventDefault() // il link non deve cambiare indirizzo
+    this.props.onChangePage(page)
+  }
+
   render() {
     return (
       <header>
@@ -20,7 +25,13 @@ class Header extends Component {
             <Navbar.Collapse id="main-navbar">
               <Nav className="me-auto">
                 {PAGES.map((page) => (
-                  <Nav.Link key={page} href="#" onClick={(e) => e.preventDefault()}>
+                  <Nav.Link
+                    key={page}
+                    href="#"
+                    active={page === this.props.currentPage}
+                    aria-current={page === this.props.currentPage ? 'page' : undefined}
+                    onClick={(e) => this.handlePageClick(e, page)}
+                  >
                     {page}
                   </Nav.Link>
                 ))}

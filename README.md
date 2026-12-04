@@ -10,6 +10,7 @@ Questa repository contiene il codice sorgente di un **clone di Netflix** realizz
 
 ## 📑 Indice
 
+- [Anteprime](#-anteprime)
 - [Funzionalità](#-funzionalità)
 - [Tecnologie Utilizzate](#-tecnologie-utilizzate)
 - [Come Eseguire il Progetto Locale](#-come-eseguire-il-progetto-locale)
@@ -20,6 +21,18 @@ Questa repository contiene il codice sorgente di un **clone di Netflix** realizz
 - [Risoluzione dei problemi](#-risoluzione-dei-problemi)
 - [Aggiornamenti](#-aggiornamenti)
 - [Realizzato da](#-realizzato-da)
+
+---
+
+## 🖼️ Anteprime
+
+| Home | Ricerca |
+| :---: | :---: |
+| ![Home con la navbar e le righe di film](https://raw.githubusercontent.com/lisasciacca/progetto-settimana-9/main/docs/img/home-desktop.png) | ![Risultati della ricerca di un titolo](https://raw.githubusercontent.com/lisasciacca/progetto-settimana-9/main/docs/img/ricerca-desktop.png) |
+| **Modale del film** | **Modalità bambini** |
+| ![Modale con locandina, anno e recensioni di un film](https://raw.githubusercontent.com/lisasciacca/progetto-settimana-9/main/docs/img/modale-desktop.png) | ![Modalità bambini con il carosello di Toy Story](https://raw.githubusercontent.com/lisasciacca/progetto-settimana-9/main/docs/img/kids-desktop.png) |
+| **Mobile** | |
+| ![Home su schermo di telefono con due locandine per riga](https://raw.githubusercontent.com/lisasciacca/progetto-settimana-9/main/docs/img/home-mobile.png) | |
 
 ---
 
@@ -94,7 +107,7 @@ Altri comandi disponibili: `npm run build` (build di produzione), `npm run previ
 ```text
 .
 ├── docs/
-│   ├── img/                   immagini usate nei documenti
+│   ├── img/                   anteprime e immagini dei documenti
 │   ├── piano-di-lavoro.md     roadmap, criteri di accettazione e checklist
 │   └── progetto-del-sito.md   architettura e scelte di progettazione
 ├── public/                    file copiati così come sono nella build

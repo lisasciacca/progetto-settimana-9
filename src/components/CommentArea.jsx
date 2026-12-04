@@ -51,6 +51,16 @@ class CommentArea extends Component {
     }
   }
 
+  // Dopo un'eliminazione: ricarica l'elenco, annuncia l'esito e sposta il focus
+  // sul titolo delle recensioni, perché il bottone premuto non esiste più
+  handleDeleted = async () => {
+    await this.loadComments()
+    if (this.controller.signal.aborted) return // la modale è stata chiusa nel frattempo
+
+    this.props.onMessage('Review deleted.')
+    document.getElementById(`reviews-title-${this.props.elementId}`)?.focus()
+  }
+
   render() {
     const { comments, isLoading, error } = this.state
 
@@ -69,7 +79,7 @@ class CommentArea extends Component {
         {error ? (
           <Alert variant="danger">{error}</Alert>
         ) : (
-          <CommentList comments={comments} onChange={this.loadComments} />
+          <CommentList comments={comments} onChange={this.handleDeleted} />
         )}
         <AddComment
           elementId={this.props.elementId}

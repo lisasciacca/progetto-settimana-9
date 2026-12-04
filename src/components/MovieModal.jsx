@@ -56,7 +56,10 @@ class MovieModal extends Component {
               )}
             </Col>
             <Col md={8}>
-              <h3 className="h5">Reviews</h3>
+              {/* tabIndex -1: il titolo può ricevere il focus dopo un'eliminazione */}
+              <h3 id={`reviews-title-${imdbID}`} tabIndex={-1} className="h5">
+                Reviews
+              </h3>
               <CommentArea elementId={imdbID} onMessage={this.showMessage} />
             </Col>
           </Row>

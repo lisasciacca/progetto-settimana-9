@@ -3,6 +3,7 @@ import Container from 'react-bootstrap/Container'
 import Nav from 'react-bootstrap/Nav'
 import Navbar from 'react-bootstrap/Navbar'
 import ActionButton from '../components/ActionButton.jsx'
+import SearchForm from '../components/SearchForm.jsx'
 
 const PAGES = ['Home', 'TV Shows', 'Movies', 'Recently Added', 'My List']
 
@@ -24,6 +25,7 @@ class Header extends Component {
                   </Nav.Link>
                 ))}
               </Nav>
+              <SearchForm />
               <div className="d-flex align-items-center">
                 <ActionButton text="KIDS" />
                 <ActionButton icon="bi-bell-fill" label="Notifiche" />

@@ -2,11 +2,11 @@
 
 Questa repository contiene il codice sorgente di un **clone di Netflix** realizzato in React come progetto settimanale per il corso di sviluppo web di Epicode. L'obiettivo è mostrare gallerie di film tramite l'API di OMDb, con ricerca e recensioni.
 
-![React](https://img.shields.io/badge/React-19.3.1-61DAFB?style=flat-square&logo=react&logoColor=black) ![Vite](https://img.shields.io/badge/Vite-8.4.1-646CFF?style=flat-square&logo=vite&logoColor=white) ![React Bootstrap](https://img.shields.io/badge/React_Bootstrap-2.10.10-41E0FD?style=flat-square&logo=reactbootstrap&logoColor=black) ![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3.9-7952B3?style=flat-square&logo=bootstrap&logoColor=white) ![Bootstrap Icons](https://img.shields.io/badge/Bootstrap_Icons-1.13.1-7952B3?style=flat-square&logo=bootstrap&logoColor=white) ![OMDb API](https://img.shields.io/badge/OMDb-API-F5C518?style=flat-square)
+![React](https://img.shields.io/badge/React-19.3.1-61DAFB?style=flat-square&logo=react&logoColor=black) ![Vite](https://img.shields.io/badge/Vite-8.4.1-646CFF?style=flat-square&logo=vite&logoColor=white) ![React Bootstrap](https://img.shields.io/badge/React_Bootstrap-2.10.10-41E0FD?style=flat-square&logo=reactbootstrap&logoColor=black) ![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3.9-7952B3?style=flat-square&logo=bootstrap&logoColor=white) ![Bootstrap Icons](https://img.shields.io/badge/Bootstrap_Icons-1.13.1-7952B3?style=flat-square&logo=bootstrap&logoColor=white) ![OMDb API](https://img.shields.io/badge/OMDb-API-F5C518?style=flat-square) ![Strive API](https://img.shields.io/badge/Strive-Comments_API-E50914?style=flat-square)
 
 ---
 
-> 🟡 **Stato del progetto:** header, gallerie e ricerca realizzate; modale con le recensioni e footer in sviluppo. Questo file viene aggiornato a mano a mano che il progetto viene realizzato.
+> 🟡 **Stato del progetto:** funzionalità richieste realizzate, in fase di rifinitura. Questo file viene aggiornato a mano a mano che il progetto viene realizzato.
 
 ## 📑 Indice
 
@@ -26,12 +26,16 @@ Questa repository contiene il codice sorgente di un **clone di Netflix** realizz
 ## ✨ Funzionalità
 
 - **Header**: logo che riporta alla pagina principale, campo di ricerca, voci di pagina e bottoni KIDS, notifiche e account (voci e bottoni per ora senza azione).
+- **Barra della pagina**: titolo, menu **Genres** e due icone di vista, solo grafici.
 - **Gallerie per saga**: tre righe (Pirates of the Caribbean, Step Up, Fast & Furious), ognuna con la propria `fetch` a OMDb al montaggio, annullata con `AbortController` allo smontaggio.
 - **Caricamento ed errori**: ogni riga mostra il proprio stato di caricamento e, se qualcosa va storto, un messaggio, senza bloccare le altre.
 - **Ricerca per titolo**: confermando con Invio i risultati prendono il posto delle righe; con il campo vuoto le righe tornano.
+- **Modale del film**: il clic su una locandina apre titolo, anno, locandina e recensioni; si chiude con la **×** o con Esc.
+- **Recensioni**: lettura all'apertura della modale, invio con testo e voto da 1 a 5, eliminazione; dopo ogni modifica l'elenco si ricarica.
+- **Footer**: icone social, link in colonne, "Service Code" e copyright con l'anno corrente; icone, link e bottone sono senza azione.
 - **Layout responsive**: 2, 3 o 6 locandine per riga su telefono, tablet e desktop.
 - **Animazione delle card**: la locandina si ingrandisce al passaggio del mouse e con il focus da tastiera.
-- **Accessibilità**: titoli come testo alternativo delle locandine, etichetta del campo di ricerca, voce "TV Shows" indicata come pagina attiva con `aria-current`, stati di caricamento ed errori annunciati agli screen reader, meno movimento per chi lo richiede.
+- **Accessibilità**: titoli come testo alternativo delle locandine, etichetta del campo di ricerca, voce "TV Shows" indicata come pagina attiva con `aria-current`, stati di caricamento ed errori annunciati agli screen reader, voto delle recensioni leggibile anche come testo, nomi per i bottoni con la sola icona, meno movimento per chi lo richiede.
 
 ---
 
@@ -44,6 +48,7 @@ Questa repository contiene il codice sorgente di un **clone di Netflix** realizz
 - **Bootstrap Icons 1.13.1**: icone, collegate da CDN in `index.html`.
 - **oxlint**: controllo del codice, incluso nel template di Vite.
 - **OMDb API**: fonte dei dati e delle locandine dei film.
+- **API dei commenti di Strive**: lettura, invio ed eliminazione delle recensioni, con token.
 - **localStorage**: salvataggio delle ricerche recenti nel browser.
 
 ---
@@ -91,11 +96,18 @@ Altri comandi disponibili: `npm run build` (build di produzione), `npm run previ
 ├── src/
 │   ├── components/            componenti riutilizzabili e di contenuto
 │   │   ├── ActionButton.jsx   bottone con testo o icona
-│   │   ├── MovieCard.jsx      locandina di un film
+│   │   ├── AddComment.jsx     modulo per scrivere una recensione
+│   │   ├── CommentArea.jsx    caricamento delle recensioni di un film
+│   │   ├── CommentList.jsx    elenco delle recensioni
+│   │   ├── MovieCard.jsx      card di un film che apre la modale
 │   │   ├── MovieGallery.jsx   riga di film con fetch, caricamento ed errori
-│   │   ├── Page.jsx           titolo della pagina
-│   │   └── SearchForm.jsx     ricerca e ricerche recenti
+│   │   ├── MovieModal.jsx     finestra con dettagli e recensioni
+│   │   ├── Page.jsx           barra con titolo, menu Genres e icone di vista
+│   │   ├── Poster.jsx         locandina con riquadro sostitutivo
+│   │   ├── SearchForm.jsx     ricerca e ricerche recenti
+│   │   └── SingleComment.jsx  singola recensione con eliminazione
 │   ├── fixedComponents/       struttura fissa del sito
+│   │   ├── Footer.jsx         piè di pagina
 │   │   ├── Header.jsx         intestazione con navbar
 │   │   └── Main.jsx           contenuto principale e gallerie
 │   ├── styles/
@@ -125,6 +137,9 @@ Aggiunte oltre la traccia, con il motivo della scelta. **Nel piano** indica ciò
 - **Lente nel campo di ricerca** (in corso d'opera): il campo si riconosce subito; è solo decorativa. Gestito da html e css.
 - **Ricerche recenti** (in corso d'opera): le ultime 5 ricerche si possono ripetere senza riscriverle, e l'elenco si può svuotare o chiudere con Esc. Gestito da js e css.
 - **Campo e cronologia allineati** (in corso d'opera): stessa larghezza e un piccolo distacco, per leggerli come un unico elemento ordinato. Gestito da css.
+- **Riquadro per le locandine mancanti** (in corso d'opera): alcuni indirizzi forniti da OMDb non funzionano; al posto dell'immagine rotta compare un riquadro con il titolo. Gestito da js e css.
+- **Conferma di invio sotto la locandina** (in corso d'opera): il messaggio resta visibile a sinistra senza allungare la colonna delle recensioni. Gestito da js.
+- **Modale senza barre di scorrimento visibili** (in corso d'opera): aspetto più pulito; il contenuto si scorre comunque con rotella, tocco o tastiera. Gestito da css.
 - **Messaggi di errore in inglese** (cambiati in corso d'opera): il piano li prevedeva in italiano, poi si è scelta la coerenza con l'interfaccia. Gestito da js.
 
 ---
@@ -154,6 +169,9 @@ Nel `localStorage` del browser: restano dopo aver ricaricato la pagina, ma solo 
 **La ricerca parte mentre si scrive?**
 No, si conferma con Invio: parte così una sola richiesta a OMDb per ricerca.
 
+**Perché al posto di una locandina vedo un riquadro con il titolo?**
+L'immagine indicata da OMDb non è più disponibile. Il film si può aprire come gli altri.
+
 ---
 
 ## 🔧 Risoluzione dei problemi
@@ -164,6 +182,8 @@ No, si conferma con Invio: parte così una sola richiesta a OMDb per ricerca.
 | Il comando `vite` non viene riconosciuto | Eseguire `npm install` nella cartella del progetto |
 | Le modifiche al file `.env` non hanno effetto | Fermare e riavviare `npm run dev` |
 | Compare "OMDb denied access" | Controllare `VITE_OMDB_KEY` in `.env` e riavviare `npm run dev` |
+| Nelle recensioni compare "Access denied" | Controllare `VITE_API_TOKEN` in `.env` e riavviare `npm run dev` |
+| In sviluppo la pagina resta bianca | Ricaricare con **Ctrl+F5**; se non basta, riavviare con `npm run dev -- --force` |
 
 ---
 

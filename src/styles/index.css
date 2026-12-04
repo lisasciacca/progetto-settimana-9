@@ -19,6 +19,67 @@ body {
   opacity: 0.7;
 }
 
+/* Da desktop il campo ha una larghezza fissa; sotto, occupa tutto il menu */
+@media (min-width: 992px) {
+  .search-form {
+    width: 15rem;
+  }
+}
+
+/* Lente a destra del campo di ricerca */
+.search-input {
+  padding-right: 2rem; /* il testo non finisce sotto l'icona */
+}
+
+.search-icon {
+  position: absolute;
+  top: 50%;
+  right: 0.6rem;
+  transform: translateY(-50%);
+  color: #aaa;
+  pointer-events: none; /* il clic passa al campo */
+}
+
+/* Elenco delle ricerche recenti, sovrapposto al contenuto */
+.recent-searches {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 1000;
+  width: 100%; /* larga quanto il campo di ricerca */
+  padding: 0.25rem 0;
+  background-color: #221f1f;
+  border: 1px solid #555;
+}
+
+.recent-title {
+  margin: 0;
+  padding: 0.25rem 0.75rem;
+  color: #aaa;
+  font-size: 0.8rem;
+}
+
+.recent-item {
+  display: block;
+  width: 100%;
+  padding: 0.35rem 0.75rem;
+  border: 0;
+  background: none;
+  color: #fff;
+  text-align: left;
+}
+
+.recent-item:hover,
+.recent-item:focus-visible {
+  background-color: #3a3a3a;
+}
+
+.recent-clear {
+  border-top: 1px solid #555;
+  color: #aaa;
+  font-size: 0.85rem;
+}
+
 /* Spazio di 12px tra le locandine: le classi g-* di Bootstrap non hanno questa misura */
 .gallery-row {
   --bs-gutter-x: 12px;
@@ -38,7 +99,9 @@ body {
   width: 100%;
   aspect-ratio: 2 / 3;
   object-fit: cover;
-  transition: transform 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 /* La locandina si ingrandisce con il mouse e con il focus da tastiera */
@@ -51,6 +114,7 @@ body {
 .movie-card:hover img,
 .movie-card:focus-visible img {
   transform: scale(1.08);
+  box-shadow: 0 0 14px 3px rgba(255, 255, 255, 0.2); /* stacca anche le locandine nere dallo sfondo */
 }
 
 .movie-card:focus-visible {

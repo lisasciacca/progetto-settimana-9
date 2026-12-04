@@ -12,6 +12,8 @@ const PAGES = ['Home', 'TV Shows', 'Movies', 'Recently Added', 'My List']
 // Prop:
 // - currentPage: nome della pagina mostrata, usato per evidenziare la voce attiva
 // - onChangePage: funzione di App da chiamare quando si sceglie un'altra pagina
+// - searchKey: key del campo di ricerca, cambia quando va svuotato
+// - onSearch: funzione di App da chiamare quando si conferma una ricerca
 class Header extends Component {
   handlePageClick = (e, page) => {
     e.preventDefault() // il link non deve cambiare indirizzo
@@ -42,7 +44,7 @@ class Header extends Component {
                   </Nav.Link>
                 ))}
               </Nav>
-              <SearchForm />
+              <SearchForm key={this.props.searchKey} onSearch={this.props.onSearch} />
               <div className="d-flex align-items-center">
                 {/* Per ora KIDS, notifiche e account sono finti: hanno solo l'hover */}
                 <ActionButton text="KIDS" />

@@ -10,16 +10,24 @@ const SAGAS = [
   { title: 'Fast & Furious', query: 'Furious' },
 ]
 
-// Contenuto principale del sito: titolo della pagina e, in "TV Shows", le gallerie.
+// Contenuto principale del sito: titolo della pagina e gallerie di film.
 // Prop:
 // - page: nome della pagina da mostrare
+// - query: testo cercato; se presente, i risultati sostituiscono le righe
 class Main extends Component {
   render() {
+    const { page, query } = this.props
+
     return (
       <Container as="main" fluid className="p-4">
-        <Page title={this.props.page} />
-        {this.props.page === 'TV Shows' &&
-          SAGAS.map((saga) => <MovieGallery key={saga.query} title={saga.title} query={saga.query} />)}
+        <Page title={page} />
+        {/* La key rimonta la galleria a ogni nuova ricerca, così rifà la fetch */}
+        {query ? (
+          <MovieGallery key={`search-${query}`} title={`Results for "${query}"`} query={query} />
+        ) : (
+          page === 'TV Shows' &&
+          SAGAS.map((saga) => <MovieGallery key={saga.query} title={saga.title} query={saga.query} />)
+        )}
       </Container>
     )
   }

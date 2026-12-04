@@ -66,7 +66,7 @@ class MovieGallery extends Component {
   render() {
     return (
       <section className="mb-4">
-        <h2 className="h5">{this.props.title}</h2>
+        <h2 className="h5 mb-4">{this.props.title}</h2>
 
         {/* Un solo annuncio per riga agli screen reader, invece di uno per sagoma */}
         {this.state.isLoading && (
